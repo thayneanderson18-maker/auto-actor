@@ -2848,5 +2848,202 @@
       "Immoweb shows at most about 10,000 listings per search; split big searches by postal code or price.",
       "`includeDetails` opens every listing page, so runs take longer; leave it off when the search fields are enough."
     ]
+  },
+  {
+    "name": "luma-events-scraper",
+    "title": "Luma Events Scraper",
+    "var": "event",
+    "pitch": "Events from Luma (lu.ma): cities, categories, community calendars, search and single events. Name, dates, venue and GPS, ticket prices and tiers, guest count, sold-out status, organizer calendar and description, with an only-new mode for scheduled runs.",
+    "price": "$0.001 per event ($1 per 1,000); the first 25 events of every run are free",
+    "input": [
+      [
+        "cities",
+        "array of strings",
+        "Luma city handles, e.g. `sf`, `nyc`, `london`, `berlin`.",
+        "[\"nyc\", \"london\"]"
+      ],
+      [
+        "categories",
+        "array of strings",
+        "Luma categories: `ai`, `arts`, `books`, `climate`, `crypto`, `family`, `fitness`, `food`, `games`, `running`, `tech`, `wellness`.",
+        "[\"ai\", \"crypto\"]"
+      ],
+      [
+        "startUrls",
+        "array of strings",
+        "Any public Luma link: an event, a community calendar, a city, a city and category, or a category.",
+        "[\"https://luma.com/sf\"]"
+      ],
+      [
+        "searchQueries",
+        "array of strings",
+        "Free-text searches, worldwide or within `cities`.",
+        "[\"hackathon\"]"
+      ],
+      [
+        "dateFrom / dateTo",
+        "string",
+        "Only events starting in this date range (YYYY-MM-DD).",
+        "\"2026-12-01\" / \"2026-12-31\""
+      ],
+      [
+        "eventType",
+        "string",
+        "All, `in_person` or virtual events only.",
+        "\"in_person\""
+      ],
+      [
+        "pricing",
+        "string",
+        "All, free or `paid` events only.",
+        "\"paid\""
+      ],
+      [
+        "includePastEvents",
+        "boolean",
+        "For calendar URLs: also read past events.",
+        "true"
+      ],
+      [
+        "includeDetails",
+        "boolean",
+        "Read each event's page for the description, categories and ticket types (one extra request per event).",
+        "true"
+      ],
+      [
+        "maxResults",
+        "integer",
+        "Stop after this many events; 0 for no limit.",
+        "200"
+      ],
+      [
+        "maxEventsPerSource",
+        "integer",
+        "Cap per URL, city, city-category pair or search.",
+        "50"
+      ],
+      [
+        "onlyNew",
+        "boolean",
+        "Return only events that earlier runs with the same `stateKey` didn't return. Ideal for schedules.",
+        "true"
+      ],
+      [
+        "stateKey",
+        "string",
+        "Name of the memory `onlyNew` uses; one per scheduled search.",
+        "\"nyc-ai\""
+      ]
+    ],
+    "run_input": {
+      "cities": [
+        "nyc"
+      ],
+      "maxResults": 20
+    },
+    "output": [
+      [
+        "eventId",
+        "\"evt-48QDg92GXfhjzwT\"",
+        "Luma event id"
+      ],
+      [
+        "eventUrl",
+        "\"https://luma.com/gl8rycz0\"",
+        "Event page"
+      ],
+      [
+        "name",
+        "\"Context Engineering Guild of New York City: November Edition\"",
+        "Event name"
+      ],
+      [
+        "description",
+        "\"NYC IRL community for advanced practitioners…\"",
+        "Description (with `includeDetails`)"
+      ],
+      [
+        "startAt",
+        "\"2026-11-29T19:00:00.000Z\"",
+        "Start (UTC)"
+      ],
+      [
+        "endAt",
+        "\"2026-11-29T22:00:00.000Z\"",
+        "End (UTC)"
+      ],
+      [
+        "timezone",
+        "\"America/New_York\"",
+        "Event time zone"
+      ],
+      [
+        "eventType",
+        "\"in_person\"",
+        "In person or virtual"
+      ],
+      [
+        "categoryNames",
+        "[\"AI\"]",
+        "Luma categories"
+      ],
+      [
+        "city",
+        "\"Brooklyn\"",
+        "City"
+      ],
+      [
+        "country",
+        "\"United States\"",
+        "Country"
+      ],
+      [
+        "location",
+        "{\"neighborhood\": \"Williamsburg\", \"city\": \"Brooklyn\", …}",
+        "Venue details and coordinates, as far as the organizer shares them"
+      ],
+      [
+        "organizer",
+        "{\"type\": \"calendar\", \"name\": \"Context Engineering Guild of New York City\", …}",
+        "Organizing calendar"
+      ],
+      [
+        "ticketing",
+        "{\"isFree\": true, \"isSoldOut\": false, \"minPrice\": 0, …}",
+        "Free or paid, sold out, approval needed, price range"
+      ],
+      [
+        "ticketTypes",
+        "[{\"name\": \"Standard\", \"type\": \"free\", \"price\": 0, …}]",
+        "Ticket tiers (with `includeDetails`)"
+      ],
+      [
+        "guestCount",
+        "170",
+        "Number of guests"
+      ],
+      [
+        "coverUrl",
+        "\"https://images.lumacdn.com/event-covers/…png\"",
+        "Cover image"
+      ],
+      [
+        "scrapedAt",
+        "\"2026-11-28T23:19:21.252Z\"",
+        "When it was scraped"
+      ]
+    ],
+    "print_py": "print(event[\"startAt\"][:10], \"|\", event[\"name\"][:60], \"|\", event.get(\"city\"), \"|\", event.get(\"guestCount\"), \"guests\")",
+    "print_js": "console.log(event.startAt.slice(0, 10), '|', event.name.slice(0, 60), '|', event.city, '|', event.guestCount, 'guests');",
+    "uses": [
+      "A weekly digest of new events in your city with `onlyNew: true`.",
+      "Event calendars for a newsletter, Slack channel or community site.",
+      "Market research on which event types, prices and cities draw the most guests."
+    ],
+    "notes": [
+      "Category feeds follow Luma's own discover pages, which mix in other events: in a test on 29 Nov 2026, 5 of the first 20 events from the NYC `ai` feed were tagged AI. Filter on `categoryNames` if you need strict categories.",
+      "City, category and search feeds hold upcoming events only; use a calendar URL with `includePastEvents` for past events.",
+      "Venue details are only as precise as the organizer makes them public (some events hide the address until you register)."
+    ]
   }
 ]

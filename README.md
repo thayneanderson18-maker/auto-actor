@@ -21,6 +21,7 @@ Working examples for every public actor we run on the [Apify Store](https://apif
 | [Built In Jobs Scraper](builtin-jobs-scraper/) | Tech jobs from builtin. | $0.0009 per job | [Store](https://apify.com/daedal_quintuplet/builtin-jobs-scraper) |
 | [TradingView Screener Scraper](tradingview-screener-scraper/) | TradingView screener data for stocks in 45 markets, crypto, forex and futures: price, change, volume, market cap, P/E, RSI, MACD, moving averages, technical rating and performance. | $0.001 per row | [Store](https://apify.com/daedal_quintuplet/tradingview-screener-scraper) |
 | [Immoweb Scraper](immoweb-scraper/) | Belgian real estate from Immoweb: houses, apartments, land and offices for sale or rent, with price, address, coordinates, bedrooms, living area, EPC, photos and agency, plus optional full details. | $0.0009 per listing | [Store](https://apify.com/daedal_quintuplet/immoweb-scraper) |
+| [Luma Events Scraper](luma-events-scraper/) | Events from Luma (lu. | $0.001 per event | [Store](https://apify.com/daedal_quintuplet/luma-events-scraper) |
 
 All actors are pay-per-event: you pay per result, nothing per month, and Apify's free plan includes $5 of usage a month.
 
