@@ -3045,5 +3045,244 @@
       "City, category and search feeds hold upcoming events only; use a calendar URL with `includePastEvents` for past events.",
       "Venue details are only as precise as the organizer makes them public (some events hide the address until you register)."
     ]
+  },
+  {
+    "name": "google-flights-scraper",
+    "title": "Google Flights Scraper",
+    "var": "flight",
+    "pitch": "Google Flights search results: give a route and date, get every itinerary with price, airline, flight numbers, stops, layovers, times, aircraft, legroom, CO2 and Google's price level. One-way or round trip, many routes per run, and an only-new mode that works as a price-change feed.",
+    "price": "$0.0007 per flight ($0.70 per 1,000); the first 25 flights of every run are free",
+    "input": [
+      [
+        "origin",
+        "string",
+        "Departure airport, 3-letter IATA code.",
+        "\"JFK\""
+      ],
+      [
+        "destination",
+        "string",
+        "Arrival airport, 3-letter IATA code.",
+        "\"LAX\""
+      ],
+      [
+        "departureDate",
+        "string",
+        "Outbound date `YYYY-MM-DD`, or `+N` for N days from today.",
+        "\"+30\""
+      ],
+      [
+        "returnDate",
+        "string",
+        "Empty for one-way; a date or `+N` days after departure for a round trip.",
+        "\"+7\""
+      ],
+      [
+        "routes",
+        "array of objects",
+        "Many routes or dates in one run, each `{origin, destination, departureDate, returnDate}`.",
+        "[{\"origin\": \"JFK\", \"destination\": \"LHR\", \"departureDate\": \"2027-03-15\"}]"
+      ],
+      [
+        "adults / children",
+        "integer",
+        "Passengers; prices are the total for all of them.",
+        "2 / 1"
+      ],
+      [
+        "cabinClass",
+        "string",
+        "`economy`, `premium_economy`, `business` or `first`.",
+        "\"business\""
+      ],
+      [
+        "maxStops",
+        "string",
+        "`any`, `0` (nonstop), `1` or `2`.",
+        "\"1\""
+      ],
+      [
+        "maxResults",
+        "integer",
+        "Itineraries per route from the top of the sorted list; 0 for all.",
+        "20"
+      ],
+      [
+        "sortBy",
+        "string",
+        "`best`, `price`, `duration` or `departure`.",
+        "\"price\""
+      ],
+      [
+        "airlines / excludeAirlines",
+        "array of strings",
+        "2-letter airline codes to keep or drop.",
+        "[\"DL\", \"AA\"]"
+      ],
+      [
+        "maxPrice",
+        "integer",
+        "Leave out itineraries above this total price.",
+        "300"
+      ],
+      [
+        "currency",
+        "string",
+        "Price currency, e.g. `USD`, `EUR`, `AUD`.",
+        "\"USD\""
+      ],
+      [
+        "market",
+        "string",
+        "Point-of-sale country, so fares match what a shopper there sees.",
+        "\"US\""
+      ],
+      [
+        "onlyNew",
+        "boolean",
+        "Return only itineraries not returned before at the same price under the same `stateKey`, so a schedule becomes a price-change feed.",
+        "true"
+      ],
+      [
+        "stateKey",
+        "string",
+        "Name of the memory `onlyNew` uses; one per schedule.",
+        "\"nyc-la-weekly\""
+      ]
+    ],
+    "run_input": {
+      "origin": "JFK",
+      "destination": "LAX",
+      "departureDate": "+30",
+      "maxResults": 20
+    },
+    "output": [
+      [
+        "rank",
+        "1",
+        "Position in Google's sorted list"
+      ],
+      [
+        "origin",
+        "\"JFK\"",
+        "Departure airport searched"
+      ],
+      [
+        "destination",
+        "\"LAX\"",
+        "Arrival airport searched"
+      ],
+      [
+        "departureDate",
+        "\"2026-12-29\"",
+        "Outbound date"
+      ],
+      [
+        "tripType",
+        "\"one_way\"",
+        "One way or round trip"
+      ],
+      [
+        "cabinClass",
+        "\"economy\"",
+        "Cabin"
+      ],
+      [
+        "currency",
+        "\"USD\"",
+        "Price currency"
+      ],
+      [
+        "price",
+        "369",
+        "Total price for all passengers"
+      ],
+      [
+        "priceLevel",
+        "\"high\"",
+        "Google's verdict: low, typical or high"
+      ],
+      [
+        "typicalPriceLow / typicalPriceHigh",
+        "160 / 345",
+        "Google's typical price range for the route"
+      ],
+      [
+        "isBestFlight",
+        "true",
+        "In Google's 'best flights' group"
+      ],
+      [
+        "airline",
+        "\"JetBlue\"",
+        "Airline(s)"
+      ],
+      [
+        "flightNumbers",
+        "[\"B6523\"]",
+        "Flight numbers"
+      ],
+      [
+        "stops",
+        "0",
+        "Number of stops"
+      ],
+      [
+        "layovers",
+        "[]",
+        "Layover airports and durations"
+      ],
+      [
+        "departAt",
+        "\"2026-12-29T07:00\"",
+        "Departure, local time"
+      ],
+      [
+        "arriveAt",
+        "\"2026-12-29T10:19\"",
+        "Arrival, local time"
+      ],
+      [
+        "totalDurationMinutes",
+        "379",
+        "Total travel time"
+      ],
+      [
+        "legs",
+        "[{\"flightNumber\": \"B6523\", \"airline\": \"JetBlue\", …}]",
+        "Each leg, with aircraft and legroom where Google shows them"
+      ],
+      [
+        "emissionsKg",
+        "427",
+        "Estimated CO2 for this itinerary"
+      ],
+      [
+        "emissionsVsTypicalPercent",
+        "31",
+        "CO2 compared with typical for the route, %"
+      ],
+      [
+        "googleFlightsUrl",
+        "\"https://www.google.com/travel/flights?tfs=…\"",
+        "Open the search on Google Flights"
+      ],
+      [
+        "scrapedAt",
+        "\"2026-11-29T23:09:56.617Z\"",
+        "When it was scraped"
+      ]
+    ],
+    "print_py": "print(flight[\"rank\"], \"|\", flight[\"airline\"], \"|\", flight[\"departAt\"], \"->\", flight[\"arriveAt\"], \"|\", flight[\"stops\"], \"stops |\", flight[\"price\"], flight[\"currency\"])",
+    "print_js": "console.log(flight.rank, '|', flight.airline, '|', flight.departAt, '->', flight.arriveAt, '|', flight.stops, 'stops |', flight.price, flight.currency);",
+    "uses": [
+      "A daily fare watch on your routes with `onlyNew: true`, which returns an itinerary again when its price changes.",
+      "Comparing prices across dates or nearby airports in one run with `routes`.",
+      "Fare and CO2 datasets for travel research."
+    ],
+    "notes": [
+      "Prices are what Google Flights shows at the time of the run for the chosen `market` and `currency`; book on the airline or agency site.",
+      "Use `+N` dates in saved schedules so they always search ahead."
+    ]
   }
 ]
