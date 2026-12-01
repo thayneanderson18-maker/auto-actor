@@ -23,6 +23,7 @@ Working examples for every public actor we run on the [Apify Store](https://apif
 | [Immoweb Scraper](immoweb-scraper/) | Belgian real estate from Immoweb: houses, apartments, land and offices for sale or rent, with price, address, coordinates, bedrooms, living area, EPC, photos and agency, plus optional full details. | $0.0009 per listing | [Store](https://apify.com/daedal_quintuplet/immoweb-scraper) |
 | [Luma Events Scraper](luma-events-scraper/) | Events from Luma (lu. | $0.001 per event | [Store](https://apify.com/daedal_quintuplet/luma-events-scraper) |
 | [Google Flights Scraper](google-flights-scraper/) | Google Flights search results: give a route and date, get every itinerary with price, airline, flight numbers, stops, layovers, times, aircraft, legroom, CO2 and Google's price level. | $0.0007 per flight | [Store](https://apify.com/daedal_quintuplet/google-flights-scraper) |
+| [Jobs.ch Scraper](jobs-ch-scraper/) | Swiss jobs from jobs. | $0.001 per job | [Store](https://apify.com/daedal_quintuplet/jobs-ch-scraper) |
 
 All actors are pay-per-event: you pay per result, nothing per month, and Apify's free plan includes $5 of usage a month.
 
