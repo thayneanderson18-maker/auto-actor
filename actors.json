@@ -3503,5 +3503,213 @@
       "Job texts come in the language the employer wrote them in; `language` only changes the site language and links.",
       "Salary estimates are jobs.ch's own and are not shown for every job."
     ]
+  },
+  {
+    "name": "dice-jobs-scraper",
+    "title": "Dice Jobs Scraper",
+    "pitch": "Tech jobs from Dice.com with full descriptions, skills and apply links included. Keyword, US location, date, employment, workplace, employer, Easy Apply and visa-sponsorship filters; searches over Dice's 750-job cap are split automatically; only-new mode for scheduled runs.",
+    "price": "$0.0005 per job ($0.50 per 1,000); the first 25 jobs of every run are free",
+    "input": [
+      [
+        "searchQueries",
+        "array of strings",
+        "Job titles, skills or keywords, one search each.",
+        "[\"python developer\", \"data engineer\"]"
+      ],
+      [
+        "location",
+        "string",
+        "US city, state or ZIP code; empty for all of the US (remote included).",
+        "\"Austin, TX\""
+      ],
+      [
+        "radius / radiusUnit",
+        "integer / string",
+        "Distance around the location, in `mi` or `km`.",
+        "50 / \"mi\""
+      ],
+      [
+        "postedDate",
+        "string",
+        "Jobs posted today, in the last 3 or 7 days; `any` for all.",
+        "\"3days\""
+      ],
+      [
+        "employmentTypes",
+        "array of strings",
+        "e.g. `FULLTIME`, `CONTRACTS`.",
+        "[\"FULLTIME\"]"
+      ],
+      [
+        "workplaceTypes",
+        "array of strings",
+        "`Remote`, `Hybrid`, `On-Site`.",
+        "[\"Remote\", \"Hybrid\"]"
+      ],
+      [
+        "employerTypes",
+        "array of strings",
+        "e.g. `Direct Hire` to leave out staffing agencies.",
+        "[\"Direct Hire\"]"
+      ],
+      [
+        "easyApply",
+        "boolean",
+        "Only jobs with Dice Easy Apply.",
+        "true"
+      ],
+      [
+        "willingToSponsor",
+        "boolean",
+        "Only jobs whose employer says it will sponsor a work visa.",
+        "true"
+      ],
+      [
+        "startUrls",
+        "array of strings",
+        "dice.com search pages with filters, or single job pages.",
+        "[\"https://www.dice.com/jobs?q=devops&filters.postedDate=THREE\"]"
+      ],
+      [
+        "includeDetails",
+        "boolean",
+        "Open each job for the full description, skills, apply link and contract types (same price).",
+        "true"
+      ],
+      [
+        "maxResultsPerQuery",
+        "integer",
+        "Most jobs per search; 0 for no limit.",
+        "100"
+      ],
+      [
+        "maxResults",
+        "integer",
+        "Cap for the whole run; 0 for no cap.",
+        "500"
+      ],
+      [
+        "onlyNew",
+        "boolean",
+        "Skip jobs an earlier run with the same `stateKey` returned (remembered 120 days). Ideal for schedules.",
+        "true"
+      ],
+      [
+        "stateKey",
+        "string",
+        "Name of the memory `onlyNew` uses; one per schedule.",
+        "\"austin-python\""
+      ]
+    ],
+    "run_input": {
+      "searchQueries": [
+        "python developer"
+      ],
+      "location": "Austin, TX",
+      "maxResults": 20
+    },
+    "output": [
+      [
+        "id",
+        "\"28662374-cd28-4e72-a13f-71d0a53c1e2d\"",
+        "Dice job id"
+      ],
+      [
+        "title",
+        "\"Python Developer\"",
+        "Job title"
+      ],
+      [
+        "companyName",
+        "\"Raas Infotek LLC\"",
+        "Employer"
+      ],
+      [
+        "location",
+        "\"Austin, Texas, USA\"",
+        "Location"
+      ],
+      [
+        "salary",
+        "\"Depends on Experience\"",
+        "Salary text as posted"
+      ],
+      [
+        "employmentType",
+        "\"Contract\"",
+        "Employment type"
+      ],
+      [
+        "employerType",
+        "\"Direct Hire\"",
+        "Direct hire or recruiter"
+      ],
+      [
+        "workSetting",
+        "\"On-Site\"",
+        "Remote, Hybrid or On-Site"
+      ],
+      [
+        "isRemote",
+        "false",
+        "Remote job"
+      ],
+      [
+        "easyApply",
+        "true",
+        "Dice Easy Apply"
+      ],
+      [
+        "postedDate",
+        "\"2026-11-30T14:36:53Z\"",
+        "When it was posted"
+      ],
+      [
+        "description",
+        "\"Python Developer – Job Description…\"",
+        "Full description (with `includeDetails`)"
+      ],
+      [
+        "skills",
+        "[\"MongoDB\", \"Django\", \"Docker\", …]",
+        "Skills listed"
+      ],
+      [
+        "applyUrl",
+        "\"https://www.dice.com/job-detail/…\"",
+        "Where to apply"
+      ],
+      [
+        "contractTypes",
+        "[\"CONTRACT_W2\"]",
+        "Contract types, for contract jobs"
+      ],
+      [
+        "validThrough",
+        "\"2026-12-31T20:13:42.000Z\"",
+        "When the ad expires"
+      ],
+      [
+        "url",
+        "\"https://www.dice.com/job-detail/28662374-…\"",
+        "Job page"
+      ],
+      [
+        "scrapedAt",
+        "\"2026-12-01T23:21:18.062Z\"",
+        "When it was scraped"
+      ]
+    ],
+    "print_py": "print(job[\"title\"][:50], \"|\", job[\"companyName\"], \"|\", job.get(\"workSetting\"), \"|\", job.get(\"employmentType\"), \"|\", job.get(\"salary\") or \"no salary listed\")",
+    "print_js": "console.log(job.title.slice(0, 50), '|', job.companyName, '|', job.workSetting, '|', job.employmentType, '|', job.salary || 'no salary listed');",
+    "uses": [
+      "A daily feed of new tech jobs for a skill and city with `onlyNew: true`.",
+      "Finding employers willing to sponsor visas with `willingToSponsor: true`.",
+      "Skill-demand research from the `skills` lists across many jobs."
+    ],
+    "notes": [
+      "Dice pages through at most 750 jobs per search; larger searches are split by filters automatically.",
+      "Dice lists mainly US jobs; `location` takes US cities, states or ZIP codes."
+    ]
   }
 ]
