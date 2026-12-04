@@ -3,7 +3,7 @@
 Every open job from any company's Greenhouse job board: title, company, locations, departments, posted date, published salary range, full description and apply link. Title, location, department and date filters, plus an only-new mode for scheduled runs.
 
 - Store page: https://apify.com/daedal_quintuplet/greenhouse-jobs-scraper
-- Price: $0.0012 per job ($1.20 per 1,000). Pay per result, nothing per month. Apify's free plan includes $5 of usage a month, enough to try it.
+- Price: $0.00075 per job ($0.75 per 1,000); the first 25 jobs of every run are free, and error rows are never charged. Pay per result, nothing per month. Apify's free plan includes $5 of usage a month, enough to try it.
 - Actor id for the API and clients: `daedal_quintuplet/greenhouse-jobs-scraper`
 
 ## Input
@@ -94,3 +94,4 @@ curl -X POST "https://api.apify.com/v2/acts/daedal_quintuplet~greenhouse-jobs-sc
 - [Google Flights Scraper](https://apify.com/daedal_quintuplet/google-flights-scraper): Google Flights search results: give a route and date, get every itinerary with price, airline, flight numbers, stops, layovers, times, aircraft, legroom, CO2 and Google's price level.
 - [Jobs.ch Scraper](https://apify.com/daedal_quintuplet/jobs-ch-scraper): Swiss jobs from jobs.
 - [Dice Jobs Scraper](https://apify.com/daedal_quintuplet/dice-jobs-scraper): Tech jobs from Dice.
+- [Eventbrite Scraper](https://apify.com/daedal_quintuplet/eventbrite-scraper): Eventbrite events by city, keyword, category, date and price: ticket price range, organizer, venue address and coordinates, full description and sales status.

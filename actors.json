@@ -3,7 +3,7 @@
     "name": "seek-au-job-scraper",
     "title": "Seek AU Job Scraper",
     "pitch": "Job listings from SEEK Australia (seek.com.au), straight from SEEK's own JSON search API. No browser, no proxy, so a run takes seconds.",
-    "price": "$0.001 per job ($1 per 1,000)",
+    "price": "$0.00075 per job ($0.75 per 1,000); the first 25 jobs of every run are free",
     "input": [
       [
         "keywords",
@@ -107,7 +107,7 @@
     "name": "seek-nz-job-scraper",
     "title": "Seek NZ Job Scraper",
     "pitch": "Job listings from SEEK New Zealand (seek.co.nz), straight from SEEK's own JSON search API. No browser, no proxy, so a run takes seconds.",
-    "price": "$0.001 per job ($1 per 1,000)",
+    "price": "$0.00075 per job ($0.75 per 1,000); the first 25 jobs of every run are free",
     "input": [
       [
         "keywords",
@@ -425,7 +425,7 @@
     "name": "greenhouse-jobs-scraper",
     "title": "Greenhouse Jobs Scraper",
     "pitch": "Every open job from any company's Greenhouse job board: title, company, locations, departments, posted date, published salary range, full description and apply link. Title, location, department and date filters, plus an only-new mode for scheduled runs.",
-    "price": "$0.0012 per job ($1.20 per 1,000)",
+    "price": "$0.00075 per job ($0.75 per 1,000); the first 25 jobs of every run are free, and error rows are never charged",
     "input": [
       [
         "boards",
@@ -612,7 +612,7 @@
     "title": "Google Images Scraper",
     "var": "image",
     "pitch": "Google Images search results: full-size image URL, width and height, thumbnail, title, source page and website. About 100 images per page, with size, type and date filters, any country, and an only-new mode for scheduled runs.",
-    "price": "$0.0021 per image ($2.10 per 1,000)",
+    "price": "$0.00067 per image ($0.67 per 1,000); the first 25 images of every run are free, and error rows are never charged",
     "input": [
       [
         "queries",
@@ -975,7 +975,7 @@
     "title": "Flashscore Scraper",
     "var": "match",
     "pitch": "Results and fixtures from any Flashscore league, cup, tennis tournament or team page: scores, half-time, sets, quarters, rounds, dates, team IDs and logos. Football, tennis, basketball, hockey and more, with an only-new mode for scheduled runs.",
-    "price": "$0.0008 per match ($0.80 per 1,000); the first 25 matches of every run are free",
+    "price": "$0.0005 per match ($0.50 per 1,000); the first 25 matches of every run are free",
     "input": [
       [
         "startUrls",
@@ -1141,7 +1141,7 @@
     "title": "Craigslist Scraper",
     "var": "listing",
     "pitch": "Craigslist listings from any site and category: for sale, cars, housing, jobs, gigs and services. Title, price, dates, full description, photos, coordinates and attributes such as condition, make and year, with an only-new mode for scheduled runs.",
-    "price": "$0.001 per listing ($1 per 1,000); the first 25 listings of every run are free",
+    "price": "$0.00065 per listing ($0.65 per 1,000); the first 25 listings of every run are free",
     "input": [
       [
         "startUrls",
@@ -1643,7 +1643,7 @@
     "title": "AutoScout24 Scraper",
     "var": "car",
     "pitch": "AutoScout24 car listings from 8 European countries: price, mileage, registration, fuel, power, equipment, description, photos and dealer details. Paste any search URL or set make and model, with an only-new mode for scheduled runs.",
-    "price": "$0.0008 per listing ($0.80 per 1,000); the first 25 listings of every run are free",
+    "price": "$0.0005 per listing ($0.50 per 1,000); the first 25 listings of every run are free",
     "input": [
       [
         "startUrls",
@@ -3051,7 +3051,7 @@
     "title": "Google Flights Scraper",
     "var": "flight",
     "pitch": "Google Flights search results: give a route and date, get every itinerary with price, airline, flight numbers, stops, layovers, times, aircraft, legroom, CO2 and Google's price level. One-way or round trip, many routes per run, and an only-new mode that works as a price-change feed.",
-    "price": "$0.0007 per flight ($0.70 per 1,000); the first 25 flights of every run are free",
+    "price": "$0.0005 per flight ($0.50 per 1,000); the first 25 flights of every run are free",
     "input": [
       [
         "origin",
@@ -3710,6 +3710,221 @@
     "notes": [
       "Dice pages through at most 750 jobs per search; larger searches are split by filters automatically.",
       "Dice lists mainly US jobs; `location` takes US cities, states or ZIP codes."
+    ]
+  },
+  {
+    "name": "eventbrite-scraper",
+    "title": "Eventbrite Scraper",
+    "var": "event",
+    "pitch": "Eventbrite events by city, keyword, category, date and price: ticket price range, organizer, venue address and coordinates, full description and sales status. No login, with an only-new mode for scheduled runs.",
+    "price": "$0.001 per event ($1 per 1,000), details included; the first 25 events of every run are free",
+    "input": [
+      [
+        "locations",
+        "array of strings",
+        "Places to search: `City, ST` for US cities, `City, Country` elsewhere, a big city on its own, a country, or `online`.",
+        "[\"New York, NY\", \"London\", \"online\"]"
+      ],
+      [
+        "searchQueries",
+        "array of strings",
+        "Search words, one search per keyword per location.",
+        "[\"startup\", \"yoga\"]"
+      ],
+      [
+        "category",
+        "string",
+        "Only events in this Eventbrite category (used without keywords).",
+        "\"music\""
+      ],
+      [
+        "dateFilter",
+        "string",
+        "A period such as `this-weekend`; ignored when `startDate`/`endDate` are set.",
+        "\"this-weekend\""
+      ],
+      [
+        "startDate / endDate",
+        "string",
+        "Custom date range, `YYYY-MM-DD`.",
+        "\"2026-12-10\" / \"2026-12-14\""
+      ],
+      [
+        "price",
+        "string",
+        "Only `free` or only `paid` events.",
+        "\"free\""
+      ],
+      [
+        "startUrls",
+        "array of strings",
+        "Eventbrite browse links from your browser, or event links.",
+        "[\"https://www.eventbrite.com/d/il--chicago/business--events/\"]"
+      ],
+      [
+        "includeDetails",
+        "boolean",
+        "Open each event page for ticket prices, organizer, full description, refund policy and sales status (same price).",
+        "true"
+      ],
+      [
+        "maxResultsPerSearch",
+        "integer",
+        "Stop each search after this many events; 0 for every page (about 1,000 per search).",
+        "100"
+      ],
+      [
+        "maxResults",
+        "integer",
+        "Stop the run after this many events.",
+        "500"
+      ],
+      [
+        "onlyNew",
+        "boolean",
+        "Skip events already returned under the same `stateKey`. Ideal for schedules.",
+        "true"
+      ],
+      [
+        "stateKey",
+        "string",
+        "Name of the memory `onlyNew` uses; one per schedule.",
+        "\"nyc-music-weekly\""
+      ]
+    ],
+    "run_input": {
+      "locations": [
+        "New York, NY"
+      ],
+      "maxResults": 20
+    },
+    "output": [
+      [
+        "id",
+        "\"1750870423569\"",
+        "Eventbrite event id"
+      ],
+      [
+        "name",
+        "\"New York Fashion Week FEB 2027\"",
+        "Event name"
+      ],
+      [
+        "url",
+        "\"https://www.eventbrite.com/e/…-tickets-1750870423569\"",
+        "Event page"
+      ],
+      [
+        "start_datetime",
+        "\"2027-02-12T19:00:00\"",
+        "Start, local time"
+      ],
+      [
+        "start_datetime_utc",
+        "\"2027-02-13T00:00:00Z\"",
+        "Start, UTC"
+      ],
+      [
+        "timezone",
+        "\"America/New_York\"",
+        "Time zone"
+      ],
+      [
+        "status",
+        "\"scheduled\"",
+        "Event status"
+      ],
+      [
+        "is_online_event",
+        "false",
+        "Online event"
+      ],
+      [
+        "category / subcategory",
+        "\"Fashion & Beauty\" / \"Fashion\"",
+        "Eventbrite category"
+      ],
+      [
+        "format",
+        "\"Convention\"",
+        "Event format"
+      ],
+      [
+        "venue_name",
+        "\"Angel Orensanz\"",
+        "Venue"
+      ],
+      [
+        "venue_address",
+        "\"172 Norfolk St., New York City, NY 10002\"",
+        "Venue address"
+      ],
+      [
+        "city / region / country",
+        "\"New York City\" / \"NY\" / \"US\"",
+        "Location"
+      ],
+      [
+        "latitude / longitude",
+        "40.7211655 / -73.9857196",
+        "Coordinates"
+      ],
+      [
+        "organizer_name",
+        "\"Art Hearts Fashion\"",
+        "Organizer"
+      ],
+      [
+        "organizer_url",
+        "\"https://www.eventbrite.com/o/art-hearts-fashion-3598289939\"",
+        "Organizer page"
+      ],
+      [
+        "is_free",
+        "false",
+        "Free event"
+      ],
+      [
+        "min_price / max_price",
+        "0 / 333",
+        "Ticket price range"
+      ],
+      [
+        "currency",
+        "\"USD\"",
+        "Ticket currency"
+      ],
+      [
+        "sales_status",
+        "\"on_sale\"",
+        "Ticket sales status"
+      ],
+      [
+        "description",
+        "\"New York Fashion Week 2026\"",
+        "Full description (with `includeDetails`)"
+      ],
+      [
+        "image_url",
+        "\"https://img.evbuc.com/…\"",
+        "Event image"
+      ],
+      [
+        "scraped_at",
+        "\"2026-12-02T23:24:50.639Z\"",
+        "When it was scraped"
+      ]
+    ],
+    "print_py": "print(event[\"start_datetime\"][:10], \"|\", event[\"name\"][:55], \"|\", event.get(\"city\"), \"|\", event.get(\"min_price\"), \"-\", event.get(\"max_price\"), event.get(\"currency\") or \"\")",
+    "print_js": "console.log(event.start_datetime.slice(0, 10), '|', event.name.slice(0, 55), '|', event.city, '|', event.min_price, '-', event.max_price, event.currency ?? '');",
+    "uses": [
+      "A weekly list of new events in a city or category with `onlyNew: true`.",
+      "Event calendars for newsletters, community sites or local guides.",
+      "Market research on event types, ticket prices and organizers."
+    ],
+    "notes": [
+      "Eventbrite lists up to about 1,000 events per search; split big searches by category, keyword or date.",
+      "Ticket prices, organizer and description need `includeDetails` (on by default, same price)."
     ]
   }
 ]

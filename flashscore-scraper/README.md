@@ -3,7 +3,7 @@
 Results and fixtures from any Flashscore league, cup, tennis tournament or team page: scores, half-time, sets, quarters, rounds, dates, team IDs and logos. Football, tennis, basketball, hockey and more, with an only-new mode for scheduled runs.
 
 - Store page: https://apify.com/daedal_quintuplet/flashscore-scraper
-- Price: $0.0008 per match ($0.80 per 1,000); the first 25 matches of every run are free. Pay per result, nothing per month. Apify's free plan includes $5 of usage a month, enough to try it.
+- Price: $0.0005 per match ($0.50 per 1,000); the first 25 matches of every run are free. Pay per result, nothing per month. Apify's free plan includes $5 of usage a month, enough to try it.
 - Actor id for the API and clients: `daedal_quintuplet/flashscore-scraper`
 
 ## Input
@@ -90,3 +90,4 @@ curl -X POST "https://api.apify.com/v2/acts/daedal_quintuplet~flashscore-scraper
 - [Google Flights Scraper](https://apify.com/daedal_quintuplet/google-flights-scraper): Google Flights search results: give a route and date, get every itinerary with price, airline, flight numbers, stops, layovers, times, aircraft, legroom, CO2 and Google's price level.
 - [Jobs.ch Scraper](https://apify.com/daedal_quintuplet/jobs-ch-scraper): Swiss jobs from jobs.
 - [Dice Jobs Scraper](https://apify.com/daedal_quintuplet/dice-jobs-scraper): Tech jobs from Dice.
+- [Eventbrite Scraper](https://apify.com/daedal_quintuplet/eventbrite-scraper): Eventbrite events by city, keyword, category, date and price: ticket price range, organizer, venue address and coordinates, full description and sales status.

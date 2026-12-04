@@ -3,7 +3,7 @@
 Job listings from SEEK Australia (seek.com.au), straight from SEEK's own JSON search API. No browser, no proxy, so a run takes seconds.
 
 - Store page: https://apify.com/daedal_quintuplet/seek-au-job-scraper
-- Price: $0.001 per job ($1 per 1,000). Pay per result, nothing per month. Apify's free plan includes $5 of usage a month, enough to try it.
+- Price: $0.00075 per job ($0.75 per 1,000); the first 25 jobs of every run are free. Pay per result, nothing per month. Apify's free plan includes $5 of usage a month, enough to try it.
 - Actor id for the API and clients: `daedal_quintuplet/seek-au-job-scraper`
 
 ## Input
@@ -79,3 +79,4 @@ curl -X POST "https://api.apify.com/v2/acts/daedal_quintuplet~seek-au-job-scrape
 - [Google Flights Scraper](https://apify.com/daedal_quintuplet/google-flights-scraper): Google Flights search results: give a route and date, get every itinerary with price, airline, flight numbers, stops, layovers, times, aircraft, legroom, CO2 and Google's price level.
 - [Jobs.ch Scraper](https://apify.com/daedal_quintuplet/jobs-ch-scraper): Swiss jobs from jobs.
 - [Dice Jobs Scraper](https://apify.com/daedal_quintuplet/dice-jobs-scraper): Tech jobs from Dice.
+- [Eventbrite Scraper](https://apify.com/daedal_quintuplet/eventbrite-scraper): Eventbrite events by city, keyword, category, date and price: ticket price range, organizer, venue address and coordinates, full description and sales status.
