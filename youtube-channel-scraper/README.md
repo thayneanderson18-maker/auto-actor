@@ -1,0 +1,93 @@
+# YouTube Channel Scraper
+
+YouTube channels: subscribers, total views, joined date and links, plus every video, Short and live stream with views, duration and age. No login, no API key or quota, and an only-new mode for scheduled runs.
+
+- Store page: https://apify.com/daedal_quintuplet/youtube-channel-scraper
+- Price: $0.00075 per result ($0.75 per 1,000); the first 25 results of every run are free. Pay per result, nothing per month. Apify's free plan includes $5 of usage a month, enough to try it.
+- Actor id for the API and clients: `daedal_quintuplet/youtube-channel-scraper`
+
+## Input
+
+| Field | Type | What it does | Example |
+|---|---|---|---|
+| `startUrls` | array of {url} | Channel links: `@handle`, `/channel/` ID, or old `/c/` and `/user/` links. | `[{"url": "https://www.youtube.com/@NASA"}]` |
+| `channelHandles` | array of strings | Channels as plain text: handles or channel IDs. | `["@NASA", "@veritasium"]` |
+| `maxResults` | integer | Regular videos per channel from the Videos tab; 0 for none. | `30` |
+| `maxResultsShorts` | integer | Shorts per channel; 0 for none. | `10` |
+| `maxResultStreams` | integer | Live streams and past broadcasts per channel; 0 for none. | `5` |
+| `sortVideosBy` | string | Order of the Videos and Live tabs, e.g. `NEWEST`. | `"NEWEST"` |
+| `oldestPostDate` | string | Skip videos older than a date or a period such as `30 days`. | `"30 days"` |
+| `onlyNew` | boolean | Return only videos not returned before under the same `stateKey`. Ideal for schedules. | `true` |
+| `stateKey` | string | Name of the memory `onlyNew` uses; one per schedule. | `"tech-channels-daily"` |
+
+## Output
+
+One row per result, saved to the run's dataset. Download as JSON, CSV or Excel from Apify, or read it with the examples below.
+
+| Field | Example | Meaning |
+|---|---|---|
+| `id` | `"6C-xmYnZ_Rc"` | Video id |
+| `type` | `"video"` | video, short, stream or channel |
+| `title` | `"Drive Around Earth In Lamborghini, Keep It!"` | Title |
+| `url` | `"https://www.youtube.com/watch?v=6C-xmYnZ_Rc"` | Video link |
+| `duration` | `"49:40"` | Duration as shown |
+| `durationSeconds` | `2980` | Duration in seconds |
+| `viewCount` | `107000000` | Views |
+| `date` | `"5 days ago"` | Age as YouTube shows it |
+| `dateApprox` | `"2026-11-28"` | Approximate publish date worked out from the age |
+| `isLive` | `false` | Currently live |
+| `thumbnailUrl` | `"https://i.ytimg.com/vi/…"` | Thumbnail |
+| `channelName` | `"MrBeast"` | Channel |
+| `channelId` | `"UCX6OQ3DkcsbYNE6H8uQQuVA"` | Channel id |
+| `numberOfSubscribers` | `529000000` | Channel subscribers |
+| `aboutChannelInfo` | `{"channelName": …, …}` | Channel details: total views, joined date, links |
+| `scrapedAt` | `"2026-12-03T23:15:24.986Z"` | When it was scraped |
+
+## Run it
+
+- [`example.py`](example.py): Python, with the official `apify-client` package.
+- [`example.js`](example.js): Node.js, with the official `apify-client` package.
+- [`n8n-make.md`](n8n-make.md): no-code, in n8n, Make or anything that can send an HTTP request.
+- One HTTP call, no library:
+
+```bash
+curl -X POST "https://api.apify.com/v2/acts/daedal_quintuplet~youtube-channel-scraper/run-sync-get-dataset-items?token=$APIFY_TOKEN" \
+  -H "Content-Type: application/json" \
+  -d '{"startUrls": [{"url": "https://www.youtube.com/@NASA"}], "maxResults": 20}'
+```
+
+## Typical uses
+
+- Tracking new uploads from a list of channels with `onlyNew: true`.
+- Comparing channels' subscribers, views and upload frequency.
+- Building datasets of video titles, durations and view counts for research.
+
+## Notes
+
+- Publish dates are approximate: YouTube shows ages such as '3 weeks ago', so `dateApprox` is accurate to about a day for recent videos and about a month for older ones.
+- View and subscriber counts are YouTube's rounded figures (e.g. 107M).
+
+## Our other actors
+
+- [Seek AU Job Scraper](https://apify.com/daedal_quintuplet/seek-au-job-scraper): Job listings from SEEK Australia (seek.
+- [Seek NZ Job Scraper](https://apify.com/daedal_quintuplet/seek-nz-job-scraper): Job listings from SEEK New Zealand (seek.
+- [Google Trends Scraper](https://apify.com/daedal_quintuplet/google-trends-scraper-all-widgets): Google Trends data for up to 20 keywords per run: interest over time, interest by region and related queries, as flat rows that drop straight into Sheets, a BI tool or an AI agent.
+- [Google Jobs Scraper (US & UK)](https://apify.com/daedal_quintuplet/google-jobs-scraper): Google Jobs results for US and UK searches: title, company, location, salary, job type, the full description and the real apply links behind each listing.
+- [Greenhouse Jobs Scraper](https://apify.com/daedal_quintuplet/greenhouse-jobs-scraper): Every open job from any company's Greenhouse job board: title, company, locations, departments, posted date, published salary range, full description and apply link.
+- [Google Images Scraper](https://apify.com/daedal_quintuplet/google-images-scraper): Google Images search results: full-size image URL, width and height, thumbnail, title, source page and website.
+- [Career Site Jobs Scraper](https://apify.com/daedal_quintuplet/career-site-jobs-scraper): Open jobs straight from company career sites on Lever, Ashby, SmartRecruiters, Workday and Workable: title, company, location, remote flag, salary, department, posted date, full description and apply link.
+- [Flashscore Scraper](https://apify.com/daedal_quintuplet/flashscore-scraper): Results and fixtures from any Flashscore league, cup, tennis tournament or team page: scores, half-time, sets, quarters, rounds, dates, team IDs and logos.
+- [Craigslist Scraper](https://apify.com/daedal_quintuplet/craigslist-scraper): Craigslist listings from any site and category: for sale, cars, housing, jobs, gigs and services.
+- [Wappalyzer Alternative: Tech Stack Detector](https://apify.com/daedal_quintuplet/wappalyzer-tech-stack-detector): The technologies any website uses: CMS, ecommerce, analytics, JavaScript frameworks, CDN, hosting and email provider, from 7,700+ open-source fingerprints with evidence, versions and confidence.
+- [Amazon Bestsellers Scraper](https://apify.com/daedal_quintuplet/amazon-bestsellers-scraper): Amazon Best Sellers and Hot New Releases: the full top 100 per list with rank, ASIN, name, price, currency, stars, ratings count, URL and image, for the US, UK, DE, FR, ES, IT, CA, AU, IN and JP stores.
+- [AutoScout24 Scraper](https://apify.com/daedal_quintuplet/autoscout24-scraper): AutoScout24 car listings from 8 European countries: price, mileage, registration, fuel, power, equipment, description, photos and dealer details.
+- [Flipkart Scraper](https://apify.com/daedal_quintuplet/flipkart-scraper): Flipkart search, category and product pages: title, brand, price, MRP, discount, rating, star breakdown, key specs, stock, images and URL.
+- [Gumroad Scraper](https://apify.com/daedal_quintuplet/gumroad-scraper): Gumroad products from Discover searches, categories, tags, creator storefronts and product pages: name, price, USD price, rating, seller, type and link, with optional description, sales count and variants.
+- [Built In Jobs Scraper](https://apify.com/daedal_quintuplet/builtin-jobs-scraper): Tech jobs from builtin.
+- [TradingView Screener Scraper](https://apify.com/daedal_quintuplet/tradingview-screener-scraper): TradingView screener data for stocks in 45 markets, crypto, forex and futures: price, change, volume, market cap, P/E, RSI, MACD, moving averages, technical rating and performance.
+- [Immoweb Scraper](https://apify.com/daedal_quintuplet/immoweb-scraper): Belgian real estate from Immoweb: houses, apartments, land and offices for sale or rent, with price, address, coordinates, bedrooms, living area, EPC, photos and agency, plus optional full details.
+- [Luma Events Scraper](https://apify.com/daedal_quintuplet/luma-events-scraper): Events from Luma (lu.
+- [Google Flights Scraper](https://apify.com/daedal_quintuplet/google-flights-scraper): Google Flights search results: give a route and date, get every itinerary with price, airline, flight numbers, stops, layovers, times, aircraft, legroom, CO2 and Google's price level.
+- [Jobs.ch Scraper](https://apify.com/daedal_quintuplet/jobs-ch-scraper): Swiss jobs from jobs.
+- [Dice Jobs Scraper](https://apify.com/daedal_quintuplet/dice-jobs-scraper): Tech jobs from Dice.
+- [Eventbrite Scraper](https://apify.com/daedal_quintuplet/eventbrite-scraper): Eventbrite events by city, keyword, category, date and price: ticket price range, organizer, venue address and coordinates, full description and sales status.

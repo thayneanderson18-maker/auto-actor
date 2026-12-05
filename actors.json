@@ -3926,5 +3926,169 @@
       "Eventbrite lists up to about 1,000 events per search; split big searches by category, keyword or date.",
       "Ticket prices, organizer and description need `includeDetails` (on by default, same price)."
     ]
+  },
+  {
+    "name": "youtube-channel-scraper",
+    "title": "YouTube Channel Scraper",
+    "var": "video",
+    "pitch": "YouTube channels: subscribers, total views, joined date and links, plus every video, Short and live stream with views, duration and age. No login, no API key or quota, and an only-new mode for scheduled runs.",
+    "price": "$0.00075 per result ($0.75 per 1,000); the first 25 results of every run are free",
+    "input": [
+      [
+        "startUrls",
+        "array of {url}",
+        "Channel links: `@handle`, `/channel/` ID, or old `/c/` and `/user/` links.",
+        "[{\"url\": \"https://www.youtube.com/@NASA\"}]"
+      ],
+      [
+        "channelHandles",
+        "array of strings",
+        "Channels as plain text: handles or channel IDs.",
+        "[\"@NASA\", \"@veritasium\"]"
+      ],
+      [
+        "maxResults",
+        "integer",
+        "Regular videos per channel from the Videos tab; 0 for none.",
+        "30"
+      ],
+      [
+        "maxResultsShorts",
+        "integer",
+        "Shorts per channel; 0 for none.",
+        "10"
+      ],
+      [
+        "maxResultStreams",
+        "integer",
+        "Live streams and past broadcasts per channel; 0 for none.",
+        "5"
+      ],
+      [
+        "sortVideosBy",
+        "string",
+        "Order of the Videos and Live tabs, e.g. `NEWEST`.",
+        "\"NEWEST\""
+      ],
+      [
+        "oldestPostDate",
+        "string",
+        "Skip videos older than a date or a period such as `30 days`.",
+        "\"30 days\""
+      ],
+      [
+        "onlyNew",
+        "boolean",
+        "Return only videos not returned before under the same `stateKey`. Ideal for schedules.",
+        "true"
+      ],
+      [
+        "stateKey",
+        "string",
+        "Name of the memory `onlyNew` uses; one per schedule.",
+        "\"tech-channels-daily\""
+      ]
+    ],
+    "run_input": {
+      "startUrls": [
+        {
+          "url": "https://www.youtube.com/@NASA"
+        }
+      ],
+      "maxResults": 20
+    },
+    "output": [
+      [
+        "id",
+        "\"6C-xmYnZ_Rc\"",
+        "Video id"
+      ],
+      [
+        "type",
+        "\"video\"",
+        "video, short, stream or channel"
+      ],
+      [
+        "title",
+        "\"Drive Around Earth In Lamborghini, Keep It!\"",
+        "Title"
+      ],
+      [
+        "url",
+        "\"https://www.youtube.com/watch?v=6C-xmYnZ_Rc\"",
+        "Video link"
+      ],
+      [
+        "duration",
+        "\"49:40\"",
+        "Duration as shown"
+      ],
+      [
+        "durationSeconds",
+        "2980",
+        "Duration in seconds"
+      ],
+      [
+        "viewCount",
+        "107000000",
+        "Views"
+      ],
+      [
+        "date",
+        "\"5 days ago\"",
+        "Age as YouTube shows it"
+      ],
+      [
+        "dateApprox",
+        "\"2026-11-28\"",
+        "Approximate publish date worked out from the age"
+      ],
+      [
+        "isLive",
+        "false",
+        "Currently live"
+      ],
+      [
+        "thumbnailUrl",
+        "\"https://i.ytimg.com/vi/…\"",
+        "Thumbnail"
+      ],
+      [
+        "channelName",
+        "\"MrBeast\"",
+        "Channel"
+      ],
+      [
+        "channelId",
+        "\"UCX6OQ3DkcsbYNE6H8uQQuVA\"",
+        "Channel id"
+      ],
+      [
+        "numberOfSubscribers",
+        "529000000",
+        "Channel subscribers"
+      ],
+      [
+        "aboutChannelInfo",
+        "{\"channelName\": …, …}",
+        "Channel details: total views, joined date, links"
+      ],
+      [
+        "scrapedAt",
+        "\"2026-12-03T23:15:24.986Z\"",
+        "When it was scraped"
+      ]
+    ],
+    "print_py": "print(video[\"dateApprox\"], \"|\", video[\"title\"][:60], \"|\", video.get(\"viewCount\"), \"views |\", video.get(\"duration\"))",
+    "print_js": "console.log(video.dateApprox, '|', video.title.slice(0, 60), '|', video.viewCount, 'views |', video.duration);",
+    "uses": [
+      "Tracking new uploads from a list of channels with `onlyNew: true`.",
+      "Comparing channels' subscribers, views and upload frequency.",
+      "Building datasets of video titles, durations and view counts for research."
+    ],
+    "notes": [
+      "Publish dates are approximate: YouTube shows ages such as '3 weeks ago', so `dateApprox` is accurate to about a day for recent videos and about a month for older ones.",
+      "View and subscriber counts are YouTube's rounded figures (e.g. 107M)."
+    ]
   }
 ]

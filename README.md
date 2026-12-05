@@ -26,6 +26,7 @@ Working examples for every public actor we run on the [Apify Store](https://apif
 | [Jobs.ch Scraper](jobs-ch-scraper/) | Swiss jobs from jobs. | $0.001 per job | [Store](https://apify.com/daedal_quintuplet/jobs-ch-scraper) |
 | [Dice Jobs Scraper](dice-jobs-scraper/) | Tech jobs from Dice. | $0.0005 per job | [Store](https://apify.com/daedal_quintuplet/dice-jobs-scraper) |
 | [Eventbrite Scraper](eventbrite-scraper/) | Eventbrite events by city, keyword, category, date and price: ticket price range, organizer, venue address and coordinates, full description and sales status. | $0.001 per event | [Store](https://apify.com/daedal_quintuplet/eventbrite-scraper) |
+| [YouTube Channel Scraper](youtube-channel-scraper/) | YouTube channels: subscribers, total views, joined date and links, plus every video, Short and live stream with views, duration and age. | $0.00075 per result | [Store](https://apify.com/daedal_quintuplet/youtube-channel-scraper) |
 
 All actors are pay-per-event: you pay per result, nothing per month, and Apify's free plan includes $5 of usage a month.
 
