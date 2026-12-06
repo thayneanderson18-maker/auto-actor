@@ -4090,5 +4090,203 @@
       "Publish dates are approximate: YouTube shows ages such as '3 weeks ago', so `dateApprox` is accurate to about a day for recent videos and about a month for older ones.",
       "View and subscriber counts are YouTube's rounded figures (e.g. 107M)."
     ]
+  },
+  {
+    "name": "google-ads-scraper",
+    "title": "Google Ads Transparency Scraper",
+    "var": "ad",
+    "pitch": "Ads from the Google Ads Transparency Center by domain, brand or advertiser ID: Search, YouTube, Shopping, Maps and Play ads with format, first and last shown, days served, preview, countries with dates, EU impressions and text-ad copy. No login.",
+    "price": "$0.00075 per ad ($0.75 per 1,000); the first 25 ads of every run are free",
+    "input": [
+      [
+        "domains",
+        "array of strings",
+        "Website domains the ads link to; finds ads from every advertiser account pointing there.",
+        "[\"nike.com\", \"spotify.com\"]"
+      ],
+      [
+        "queries",
+        "array of strings",
+        "Brand or company names, matched to the advertiser accounts Google suggests.",
+        "[\"Spotify\"]"
+      ],
+      [
+        "advertiserIds",
+        "array of strings",
+        "Google advertiser IDs (`AR` + about 20 digits).",
+        "[\"AR18378488041124659201\"]"
+      ],
+      [
+        "startUrls",
+        "array of strings",
+        "Advertiser, domain-search or single-ad URLs from adstransparency.google.com.",
+        "[\"https://adstransparency.google.com/advertiser/AR18378488041124659201?region=US\"]"
+      ],
+      [
+        "region",
+        "string",
+        "Country the ads were shown in (`US`, `GB`, …) or `anywhere`.",
+        "\"US\""
+      ],
+      [
+        "adFormat",
+        "string",
+        "`ALL`, `TEXT`, `IMAGE` or `VIDEO`.",
+        "\"VIDEO\""
+      ],
+      [
+        "platforms",
+        "array of strings",
+        "`SEARCH`, `YOUTUBE`, `SHOPPING`, `MAPS`, `PLAY`.",
+        "[\"SEARCH\", \"YOUTUBE\"]"
+      ],
+      [
+        "startDate / endDate",
+        "string",
+        "Only ads shown in this date range, `YYYY-MM-DD`.",
+        "\"2026-01-01\" / \"2026-03-31\""
+      ],
+      [
+        "resultsLimit",
+        "integer",
+        "Most ads per domain, advertiser, URL or name.",
+        "100"
+      ],
+      [
+        "maxAdvertisersPerQuery",
+        "integer",
+        "For each brand name, how many advertiser accounts to collect (1–20).",
+        "5"
+      ],
+      [
+        "skipDetails",
+        "boolean",
+        "Read only the ad list: no per-country stats, impressions or variations.",
+        "false"
+      ],
+      [
+        "includeAdText",
+        "boolean",
+        "Add headline, display URL and description for text ads (slower).",
+        "true"
+      ],
+      [
+        "onlyNew",
+        "boolean",
+        "Skip ads returned before under the same `stateKey`. Ideal for schedules.",
+        "true"
+      ],
+      [
+        "stateKey",
+        "string",
+        "Name of the memory `onlyNew` uses; one per schedule.",
+        "\"nike-weekly\""
+      ]
+    ],
+    "run_input": {
+      "domains": [
+        "nike.com"
+      ],
+      "region": "US",
+      "resultsLimit": 20
+    },
+    "output": [
+      [
+        "adLibraryUrl",
+        "\"https://adstransparency.google.com/advertiser/…/creative/…\"",
+        "The ad in the Transparency Center"
+      ],
+      [
+        "advertiserId",
+        "\"AR10072600183532683265\"",
+        "Advertiser id"
+      ],
+      [
+        "advertiserName",
+        "\"Hubspot, Inc.\"",
+        "Advertiser"
+      ],
+      [
+        "creativeId",
+        "\"CR16706195322736476161\"",
+        "Ad (creative) id"
+      ],
+      [
+        "format",
+        "\"IMAGE\"",
+        "TEXT, IMAGE or VIDEO"
+      ],
+      [
+        "firstShown",
+        "\"2026-03-12\"",
+        "First day shown"
+      ],
+      [
+        "lastShown",
+        "\"2026-12-04\"",
+        "Last day shown"
+      ],
+      [
+        "numServedDays",
+        "252",
+        "Days served"
+      ],
+      [
+        "previewUrl",
+        "\"https://tpc.googlesyndication.com/archive/simgad/…\"",
+        "Preview of the ad"
+      ],
+      [
+        "paidFor",
+        "\"Hubspot, Inc.\"",
+        "Who paid for it"
+      ],
+      [
+        "variationCount",
+        "3",
+        "Number of variations"
+      ],
+      [
+        "totalImpressions",
+        "{\"lowerBound\": 2000000, \"upperBound\": 2250000}",
+        "Impression range, where Google publishes it (EU)"
+      ],
+      [
+        "totalSurfaceServingStats",
+        "[{\"surfaceName\": \"YouTube\", \"impressions\": …}, …]",
+        "Impressions per Google platform"
+      ],
+      [
+        "regionStats",
+        "[{\"regionName\": \"Ireland\", \"firstShown\": …}, …]",
+        "Countries with first and last dates"
+      ],
+      [
+        "adText",
+        "{\"headline\": …, \"description\": …}",
+        "Text-ad copy (with `includeAdText`)"
+      ],
+      [
+        "region",
+        "\"GB\"",
+        "Region searched"
+      ],
+      [
+        "scrapedAt",
+        "\"2026-12-04T23:07:49.014Z\"",
+        "When it was scraped"
+      ]
+    ],
+    "print_py": "print(ad[\"advertiserName\"], \"|\", ad[\"format\"], \"|\", ad.get(\"firstShown\"), \"->\", ad.get(\"lastShown\"), \"|\", ad.get(\"numServedDays\"), \"days\")",
+    "print_js": "console.log(ad.advertiserName, '|', ad.format, '|', ad.firstShown, '->', ad.lastShown, '|', ad.numServedDays, 'days');",
+    "uses": [
+      "Watching a competitor's new Google ads each week with `onlyNew: true`.",
+      "Research on which formats and platforms a brand advertises on, and for how long.",
+      "Collecting ad creatives and text copy for a market or campaign review."
+    ],
+    "notes": [
+      "Impression figures are the ranges Google publishes, mainly for ads shown in the EU.",
+      "Brand-name searches can match unrelated advertiser accounts; use domains or advertiser IDs when you need exact matches."
+    ]
   }
 ]
