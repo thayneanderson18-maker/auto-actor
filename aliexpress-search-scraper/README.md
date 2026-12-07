@@ -1,0 +1,103 @@
+# AliExpress Search Scraper
+
+AliExpress search results and category pages: price, original price, discount, units sold, rating, store, Choice badge, images and category. Sort, price, sales and rating filters, ship-to country and currency, and an only-new mode for scheduled runs. No login.
+
+- Store page: https://apify.com/daedal_quintuplet/aliexpress-search-scraper
+- Price: $0.001 per product ($1 per 1,000); the first 25 products of every run are free. Pay per result, nothing per month. Apify's free plan includes $5 of usage a month, enough to try it.
+- Actor id for the API and clients: `daedal_quintuplet/aliexpress-search-scraper`
+
+## Input
+
+| Field | Type | What it does | Example |
+|---|---|---|---|
+| `searchQueries` | array of strings | Keywords, as typed in the AliExpress search box, one search each. | `["phone case", "wireless earbuds"]` |
+| `startUrls` | array of strings | AliExpress search or category links; filters in the link are kept. | `["https://www.aliexpress.com/w/wholesale-led-strip-light.html"]` |
+| `maxResults` | integer | Most products per search or link (60 per page, up to 3,600). | `120` |
+| `sort` | string | `bestMatch`, `orders`, `newest`, `priceAsc` or `priceDesc`. | `"orders"` |
+| `minPrice / maxPrice` | integer | Price range in the chosen currency. | `5 / 20` |
+| `minSold` | integer | Skip products showing fewer sales than this. | `1000` |
+| `minRating` | string | Skip products rated below this. | `"4.5"` |
+| `choiceOnly` | boolean | Only products with the AliExpress Choice badge. | `true` |
+| `skipAds` | boolean | Leave out promoted placements. | `true` |
+| `shipTo` | string | Country AliExpress shows prices and availability for. | `"GB"` |
+| `currency` | string | Price currency. | `"EUR"` |
+| `onlyNew` | boolean | Skip products returned before under the same `stateKey`. Ideal for schedules. | `true` |
+| `stateKey` | string | Name of the memory `onlyNew` uses; one per schedule. | `"daily-phone-cases"` |
+
+## Output
+
+One row per result, saved to the run's dataset. Download as JSON, CSV or Excel from Apify, or read it with the examples below.
+
+| Field | Example | Meaning |
+|---|---|---|
+| `productId` | `"3256813129024772"` | AliExpress product id |
+| `title` | `"Luxury Liquid Silicone Phone Case…"` | Product title |
+| `url` | `"https://www.aliexpress.com/item/1005013315339524.html"` | Product page |
+| `image` | `"https://ae-pic-a1.aliexpress-media.com/kf/…jpg"` | Main image |
+| `price` | `1.09` | Price |
+| `currency` | `"USD"` | Currency |
+| `originalPrice` | `3.07` | Price before discount |
+| `discountPercent` | `64` | Discount, % |
+| `soldCount` | `634` | Units sold, as a number |
+| `soldText` | `"634 sold"` | Sales as shown |
+| `rating` | `4.9` | Average rating |
+| `storeName` | `"Shop1105086490 Store"` | Store |
+| `isChoice` | `true` | AliExpress Choice badge |
+| `isAd` | `false` | Promoted placement |
+| `categoryId` | `"380230"` | Category id |
+| `listedAt` | `"2026-09-30"` | When the product was listed, when shown |
+| `position` | `1` | Position in the results |
+| `searchResultTotal` | `75353` | Total results AliExpress reports for the search |
+| `shipTo` | `"US"` | Ship-to country used |
+| `scrapedAt` | `"2026-12-06T20:42:40.623Z"` | When it was scraped |
+
+## Run it
+
+- [`example.py`](example.py): Python, with the official `apify-client` package.
+- [`example.js`](example.js): Node.js, with the official `apify-client` package.
+- [`n8n-make.md`](n8n-make.md): no-code, in n8n, Make or anything that can send an HTTP request.
+- One HTTP call, no library:
+
+```bash
+curl -X POST "https://api.apify.com/v2/acts/daedal_quintuplet~aliexpress-search-scraper/run-sync-get-dataset-items?token=$APIFY_TOKEN" \
+  -H "Content-Type: application/json" \
+  -d '{"searchQueries": ["phone case"], "maxResults": 20}'
+```
+
+## Typical uses
+
+- Product research: best sellers in a niche with `sort: "orders"` and `minSold`.
+- Price tracking for a search in a chosen country and currency.
+- Spotting newly listed or newly ranking products with `onlyNew: true`.
+
+## Notes
+
+- Search and category pages only; single product pages are not supported.
+- AliExpress shows 60 products per page and at most 3,600 per search.
+
+## Our other actors
+
+- [Seek AU Job Scraper](https://apify.com/daedal_quintuplet/seek-au-job-scraper): Job listings from SEEK Australia (seek.
+- [Seek NZ Job Scraper](https://apify.com/daedal_quintuplet/seek-nz-job-scraper): Job listings from SEEK New Zealand (seek.
+- [Google Trends Scraper](https://apify.com/daedal_quintuplet/google-trends-scraper-all-widgets): Google Trends data for up to 20 keywords per run: interest over time, interest by region and related queries, as flat rows that drop straight into Sheets, a BI tool or an AI agent.
+- [Google Jobs Scraper (US & UK)](https://apify.com/daedal_quintuplet/google-jobs-scraper): Google Jobs results for US and UK searches: title, company, location, salary, job type, the full description and the real apply links behind each listing.
+- [Greenhouse Jobs Scraper](https://apify.com/daedal_quintuplet/greenhouse-jobs-scraper): Every open job from any company's Greenhouse job board: title, company, locations, departments, posted date, published salary range, full description and apply link.
+- [Google Images Scraper](https://apify.com/daedal_quintuplet/google-images-scraper): Google Images search results: full-size image URL, width and height, thumbnail, title, source page and website.
+- [Career Site Jobs Scraper](https://apify.com/daedal_quintuplet/career-site-jobs-scraper): Open jobs straight from company career sites on Lever, Ashby, SmartRecruiters, Workday and Workable: title, company, location, remote flag, salary, department, posted date, full description and apply link.
+- [Flashscore Scraper](https://apify.com/daedal_quintuplet/flashscore-scraper): Results and fixtures from any Flashscore league, cup, tennis tournament or team page: scores, half-time, sets, quarters, rounds, dates, team IDs and logos.
+- [Craigslist Scraper](https://apify.com/daedal_quintuplet/craigslist-scraper): Craigslist listings from any site and category: for sale, cars, housing, jobs, gigs and services.
+- [Wappalyzer Alternative: Tech Stack Detector](https://apify.com/daedal_quintuplet/wappalyzer-tech-stack-detector): The technologies any website uses: CMS, ecommerce, analytics, JavaScript frameworks, CDN, hosting and email provider, from 7,700+ open-source fingerprints with evidence, versions and confidence.
+- [Amazon Bestsellers Scraper](https://apify.com/daedal_quintuplet/amazon-bestsellers-scraper): Amazon Best Sellers and Hot New Releases: the full top 100 per list with rank, ASIN, name, price, currency, stars, ratings count, URL and image, for the US, UK, DE, FR, ES, IT, CA, AU, IN and JP stores.
+- [AutoScout24 Scraper](https://apify.com/daedal_quintuplet/autoscout24-scraper): AutoScout24 car listings from 8 European countries: price, mileage, registration, fuel, power, equipment, description, photos and dealer details.
+- [Flipkart Scraper](https://apify.com/daedal_quintuplet/flipkart-scraper): Flipkart search, category and product pages: title, brand, price, MRP, discount, rating, star breakdown, key specs, stock, images and URL.
+- [Gumroad Scraper](https://apify.com/daedal_quintuplet/gumroad-scraper): Gumroad products from Discover searches, categories, tags, creator storefronts and product pages: name, price, USD price, rating, seller, type and link, with optional description, sales count and variants.
+- [Built In Jobs Scraper](https://apify.com/daedal_quintuplet/builtin-jobs-scraper): Tech jobs from builtin.
+- [TradingView Screener Scraper](https://apify.com/daedal_quintuplet/tradingview-screener-scraper): TradingView screener data for stocks in 45 markets, crypto, forex and futures: price, change, volume, market cap, P/E, RSI, MACD, moving averages, technical rating and performance.
+- [Immoweb Scraper](https://apify.com/daedal_quintuplet/immoweb-scraper): Belgian real estate from Immoweb: houses, apartments, land and offices for sale or rent, with price, address, coordinates, bedrooms, living area, EPC, photos and agency, plus optional full details.
+- [Luma Events Scraper](https://apify.com/daedal_quintuplet/luma-events-scraper): Events from Luma (lu.
+- [Google Flights Scraper](https://apify.com/daedal_quintuplet/google-flights-scraper): Google Flights search results: give a route and date, get every itinerary with price, airline, flight numbers, stops, layovers, times, aircraft, legroom, CO2 and Google's price level.
+- [Jobs.ch Scraper](https://apify.com/daedal_quintuplet/jobs-ch-scraper): Swiss jobs from jobs.
+- [Dice Jobs Scraper](https://apify.com/daedal_quintuplet/dice-jobs-scraper): Tech jobs from Dice.
+- [Eventbrite Scraper](https://apify.com/daedal_quintuplet/eventbrite-scraper): Eventbrite events by city, keyword, category, date and price: ticket price range, organizer, venue address and coordinates, full description and sales status.
+- [YouTube Channel Scraper](https://apify.com/daedal_quintuplet/youtube-channel-scraper): YouTube channels: subscribers, total views, joined date and links, plus every video, Short and live stream with views, duration and age.
+- [Google Ads Transparency Scraper](https://apify.com/daedal_quintuplet/google-ads-scraper): Ads from the Google Ads Transparency Center by domain, brand or advertiser ID: Search, YouTube, Shopping, Maps and Play ads with format, first and last shown, days served, preview, countries with dates, EU impressions and text-ad copy.

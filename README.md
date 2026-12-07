@@ -28,6 +28,7 @@ Working examples for every public actor we run on the [Apify Store](https://apif
 | [Eventbrite Scraper](eventbrite-scraper/) | Eventbrite events by city, keyword, category, date and price: ticket price range, organizer, venue address and coordinates, full description and sales status. | $0.001 per event | [Store](https://apify.com/daedal_quintuplet/eventbrite-scraper) |
 | [YouTube Channel Scraper](youtube-channel-scraper/) | YouTube channels: subscribers, total views, joined date and links, plus every video, Short and live stream with views, duration and age. | $0.00075 per result | [Store](https://apify.com/daedal_quintuplet/youtube-channel-scraper) |
 | [Google Ads Transparency Scraper](google-ads-scraper/) | Ads from the Google Ads Transparency Center by domain, brand or advertiser ID: Search, YouTube, Shopping, Maps and Play ads with format, first and last shown, days served, preview, countries with dates, EU impressions and text-ad copy. | $0.00075 per ad | [Store](https://apify.com/daedal_quintuplet/google-ads-scraper) |
+| [AliExpress Search Scraper](aliexpress-search-scraper/) | AliExpress search results and category pages: price, original price, discount, units sold, rating, store, Choice badge, images and category. | $0.001 per product | [Store](https://apify.com/daedal_quintuplet/aliexpress-search-scraper) |
 
 All actors are pay-per-event: you pay per result, nothing per month, and Apify's free plan includes $5 of usage a month.
 
