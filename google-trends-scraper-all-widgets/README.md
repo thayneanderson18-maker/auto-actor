@@ -3,7 +3,7 @@
 Google Trends data for up to 20 keywords per run: interest over time, interest by region and related queries, as flat rows that drop straight into Sheets, a BI tool or an AI agent. Any country or worldwide, 7 days to 5 years. No browser, no API key.
 
 - Store page: https://apify.com/daedal_quintuplet/google-trends-scraper-all-widgets
-- Price: $0.0025 per row ($2.50 per 1,000). One keyword over 12 months produced about 170 rows in our tests.. Pay per result, nothing per month. Apify's free plan includes $5 of usage a month, enough to try it.
+- Price: $0.001 per row ($1 per 1,000); the first 25 rows of every run are free, and one keyword over 12 months produced about 165 rows in our tests. Pay per result, nothing per month. Apify's free plan includes $5 of usage a month, enough to try it.
 - Actor id for the API and clients: `daedal_quintuplet/google-trends-scraper-all-widgets`
 
 ## Input
@@ -79,3 +79,4 @@ curl -X POST "https://api.apify.com/v2/acts/daedal_quintuplet~google-trends-scra
 - [YouTube Channel Scraper](https://apify.com/daedal_quintuplet/youtube-channel-scraper): YouTube channels: subscribers, total views, joined date and links, plus every video, Short and live stream with views, duration and age.
 - [Google Ads Transparency Scraper](https://apify.com/daedal_quintuplet/google-ads-scraper): Ads from the Google Ads Transparency Center by domain, brand or advertiser ID: Search, YouTube, Shopping, Maps and Play ads with format, first and last shown, days served, preview, countries with dates, EU impressions and text-ad copy.
 - [AliExpress Search Scraper](https://apify.com/daedal_quintuplet/aliexpress-search-scraper): AliExpress search results and category pages: price, original price, discount, units sold, rating, store, Choice badge, images and category.
+- [Google Maps Scraper](https://apify.com/daedal_quintuplet/google-maps-scraper): Google Maps places by search term and location: name, category, address, phone, website, rating, review count, opening hours, coordinates and place IDs.

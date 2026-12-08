@@ -211,7 +211,7 @@
     "name": "google-trends-scraper-all-widgets",
     "title": "Google Trends Scraper",
     "pitch": "Google Trends data for up to 20 keywords per run: interest over time, interest by region and related queries, as flat rows that drop straight into Sheets, a BI tool or an AI agent. Any country or worldwide, 7 days to 5 years. No browser, no API key.",
-    "price": "$0.0025 per row ($2.50 per 1,000). One keyword over 12 months produced about 170 rows in our tests.",
+    "price": "$0.001 per row ($1 per 1,000); the first 25 rows of every run are free, and one keyword over 12 months produced about 165 rows in our tests",
     "input": [
       [
         "keywords",
@@ -4493,6 +4493,193 @@
     "notes": [
       "Search and category pages only; single product pages are not supported.",
       "AliExpress shows 60 products per page and at most 3,600 per search."
+    ]
+  },
+  {
+    "name": "google-maps-scraper",
+    "title": "Google Maps Scraper",
+    "var": "place",
+    "pitch": "Google Maps places by search term and location: name, category, address, phone, website, rating, review count, opening hours, coordinates and place IDs. Splits big areas into smaller map views, has category, rating and website filters, and an only-new mode for scheduled runs. No login.",
+    "price": "$0.0011 per place ($1.10 per 1,000); the first 25 places of every run are free",
+    "input": [
+      [
+        "searchStringsArray",
+        "array of strings",
+        "What you'd type in the Google Maps search box, one term each.",
+        "[\"coffee shop\", \"bakery\"]"
+      ],
+      [
+        "locationQuery",
+        "string",
+        "The area to search: a city, region, postal code or country.",
+        "\"Austin, Texas, USA\""
+      ],
+      [
+        "maxCrawledPlacesPerSearch",
+        "integer",
+        "Most places per search term; above about 120–170 the area is split, which needs `locationQuery`.",
+        "200"
+      ],
+      [
+        "startUrls",
+        "array of strings",
+        "Google Maps search links (place pages are not supported).",
+        "[\"https://www.google.com/maps/search/restaurants/@52.5190603,13.388574,13z\"]"
+      ],
+      [
+        "language",
+        "string",
+        "Language of names, categories and hours.",
+        "\"en\""
+      ],
+      [
+        "countryCode",
+        "string",
+        "Country to favour when a search is ambiguous.",
+        "\"us\""
+      ],
+      [
+        "categoryFilterWords",
+        "array of strings",
+        "Keep only places with one of these categories.",
+        "[\"parking lot\", \"parking garage\"]"
+      ],
+      [
+        "placeMinimumStars",
+        "string",
+        "Keep only places rated at least this many stars.",
+        "\"4\""
+      ],
+      [
+        "website",
+        "string",
+        "All places, only `withWebsite`, or only `withoutWebsite`.",
+        "\"withoutWebsite\""
+      ],
+      [
+        "searchMatching",
+        "string",
+        "`all`, `only_includes` or `only_exact` name matching.",
+        "\"only_includes\""
+      ],
+      [
+        "skipClosedPlaces",
+        "boolean",
+        "Leave out permanently or temporarily closed places.",
+        "true"
+      ],
+      [
+        "onlyNew",
+        "boolean",
+        "Return only places not returned before under the same `stateKey` (remembered 400 days). Ideal for schedules.",
+        "true"
+      ],
+      [
+        "stateKey",
+        "string",
+        "Name of the memory `onlyNew` uses; one per schedule.",
+        "\"austin-coffee\""
+      ]
+    ],
+    "run_input": {
+      "searchStringsArray": [
+        "coffee shop"
+      ],
+      "locationQuery": "Austin, Texas, USA",
+      "maxCrawledPlacesPerSearch": 20
+    },
+    "output": [
+      [
+        "rank",
+        "1",
+        "Position in the results"
+      ],
+      [
+        "title",
+        "\"Epoch Coffee\"",
+        "Place name"
+      ],
+      [
+        "categoryName",
+        "\"Coffee shop\"",
+        "Main category"
+      ],
+      [
+        "categories",
+        "[\"Coffee shop\"]",
+        "All categories"
+      ],
+      [
+        "address",
+        "\"221 W N Loop Blvd, Austin, TX 78751\"",
+        "Address"
+      ],
+      [
+        "city / postalCode / state / countryCode",
+        "\"Austin\" / \"78751\" / \"Texas\" / \"US\"",
+        "Address parts"
+      ],
+      [
+        "website",
+        "\"http://www.epochcoffee.com/\"",
+        "Website"
+      ],
+      [
+        "phone",
+        "\"(512) 454-3762\"",
+        "Business phone"
+      ],
+      [
+        "location",
+        "{\"lat\": 30.3186, \"lng\": -97.7245}",
+        "Coordinates"
+      ],
+      [
+        "totalScore",
+        "4.5",
+        "Average rating"
+      ],
+      [
+        "reviewsCount",
+        "2548",
+        "Number of reviews"
+      ],
+      [
+        "openingHours",
+        "[{\"day\": \"Sunday\", \"hours\": \"Open 24 hours\"}, …]",
+        "Opening hours"
+      ],
+      [
+        "permanentlyClosed / temporarilyClosed",
+        "false / false",
+        "Closed flags"
+      ],
+      [
+        "placeId",
+        "\"ChIJG-gJw2vKRIYROWi2uwOp8QE\"",
+        "Google place id"
+      ],
+      [
+        "url",
+        "\"https://www.google.com/maps/search/?api=1&query=…\"",
+        "Link to the place on Google Maps"
+      ],
+      [
+        "scrapedAt",
+        "\"2026-12-06T23:13:19.157Z\"",
+        "When it was scraped"
+      ]
+    ],
+    "print_py": "print(place[\"rank\"], \"|\", place[\"title\"], \"|\", place.get(\"totalScore\"), f'({place.get(\"reviewsCount\")})', \"|\", place.get(\"website\") or \"no website\")",
+    "print_js": "console.log(place.rank, '|', place.title, '|', place.totalScore, `(${place.reviewsCount})`, '|', place.website || 'no website');",
+    "uses": [
+      "Local business lists for a category and city, with phone and website.",
+      "Finding businesses without a website (`website: \"withoutWebsite\"`) for web-design outreach.",
+      "Monitoring new places in an area with `onlyNew: true`."
+    ],
+    "notes": [
+      "One map view holds about 120–170 places; for more, give `locationQuery` so the area can be split.",
+      "Place pages are not supported as start URLs; use search links or terms."
     ]
   }
 ]
