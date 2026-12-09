@@ -1,0 +1,100 @@
+# Telegram Channel Scraper
+
+Messages from public Telegram channels without login: text, date, views, reactions, photos, videos, link previews, polls, links and hashtags, plus channel title and subscribers. Many channels per run, date range and keyword filters, and an only-new mode for scheduled runs.
+
+- Store page: https://apify.com/daedal_quintuplet/telegram-channel-scraper
+- Price: $0.0005 per message ($0.50 per 1,000); the first 25 messages of every run are free. Pay per result, nothing per month. Apify's free plan includes $5 of usage a month, enough to try it.
+- Actor id for the API and clients: `daedal_quintuplet/telegram-channel-scraper`
+
+## Input
+
+| Field | Type | What it does | Example |
+|---|---|---|---|
+| `channels` | array of strings | Public channels: a username, an @handle or a t.me link. A link to one post returns that message. | `["telegram", "https://t.me/bbcnews"]` |
+| `maxMessagesPerChannel` | integer | Most messages per channel, newest first. | `100` |
+| `oldestMessageDate` | string | Stop at messages older than this: a date or a period such as `7 days`. | `"2026-01-01"` |
+| `newestMessageDate` | string | Skip messages newer than this date. | `"2026-06-30"` |
+| `lastNDays` | integer | Only messages from the last N days. | `7` |
+| `keywords` | array of strings | Keep only messages containing one of these words (others are not charged). | `["update", "feature"]` |
+| `excludeKeywords` | array of strings | Drop messages containing any of these words. | `["giveaway"]` |
+| `includeChannelInfo` | boolean | Read the exact subscriber count once per channel (free). | `true` |
+| `onlyNew` | boolean | Return only messages newer than the last run under the same `stateKey`. Ideal for schedules. | `true` |
+| `stateKey` | string | Name of the memory `onlyNew` uses; one per schedule. | `"crypto-news"` |
+
+## Output
+
+One row per result, saved to the run's dataset. Download as JSON, CSV or Excel from Apify, or read it with the examples below.
+
+| Field | Example | Meaning |
+|---|---|---|
+| `channel_username` | `"telegram"` | Channel username |
+| `channel_title` | `"Telegram News"` | Channel title |
+| `channel_subscribers` | `8987791` | Subscribers |
+| `channel_verified` | `true` | Verified channel |
+| `message_id` | `460` | Message id |
+| `message_url` | `"https://t.me/telegram/460"` | Link to the message |
+| `message_text` | `"For all the info from today's update…"` | Message text |
+| `posted_at` | `"2026-08-26T19:12:34.000Z"` | When it was posted |
+| `view_count` | `3060000` | Views |
+| `reaction_count` | `0` | Total reactions |
+| `reactions` | `[]` | Reactions by emoji |
+| `has_media` | `false` | Has a photo, video or file |
+| `media_type` | `"link_preview"` | Type of the attached media |
+| `media_url` | `"https://telegram.org/blog/…"` | Media or link-preview URL |
+| `is_forwarded` | `false` | Forwarded from another channel |
+| `extracted_links` | `["https://telegram.org/blog/…", …]` | Links in the message |
+| `hashtags` | `[]` | Hashtags |
+| `scraped_at` | `"2026-12-07T23:15:25.896Z"` | When it was scraped |
+
+## Run it
+
+- [`example.py`](example.py): Python, with the official `apify-client` package.
+- [`example.js`](example.js): Node.js, with the official `apify-client` package.
+- [`n8n-make.md`](n8n-make.md): no-code, in n8n, Make or anything that can send an HTTP request.
+- One HTTP call, no library:
+
+```bash
+curl -X POST "https://api.apify.com/v2/acts/daedal_quintuplet~telegram-channel-scraper/run-sync-get-dataset-items?token=$APIFY_TOKEN" \
+  -H "Content-Type: application/json" \
+  -d '{"channels": ["telegram"], "maxMessagesPerChannel": 20}'
+```
+
+## Typical uses
+
+- Monitoring news or crypto channels for new posts with `onlyNew: true` and `keywords`.
+- Comparing channels' reach: subscribers, views and reactions per post.
+- Archiving a channel's posts and links for research.
+
+## Notes
+
+- Public channels only; private invite links and groups are not supported.
+- View counts are Telegram's rounded figures for older posts (e.g. 3.06M).
+
+## Our other actors
+
+- [Seek AU Job Scraper](https://apify.com/daedal_quintuplet/seek-au-job-scraper): Job listings from SEEK Australia (seek.
+- [Seek NZ Job Scraper](https://apify.com/daedal_quintuplet/seek-nz-job-scraper): Job listings from SEEK New Zealand (seek.
+- [Google Trends Scraper](https://apify.com/daedal_quintuplet/google-trends-scraper-all-widgets): Google Trends data for up to 20 keywords per run: interest over time, interest by region and related queries, as flat rows that drop straight into Sheets, a BI tool or an AI agent.
+- [Google Jobs Scraper (US & UK)](https://apify.com/daedal_quintuplet/google-jobs-scraper): Google Jobs results for US and UK searches: title, company, location, salary, job type, the full description and the real apply links behind each listing.
+- [Greenhouse Jobs Scraper](https://apify.com/daedal_quintuplet/greenhouse-jobs-scraper): Every open job from any company's Greenhouse job board: title, company, locations, departments, posted date, published salary range, full description and apply link.
+- [Google Images Scraper](https://apify.com/daedal_quintuplet/google-images-scraper): Google Images search results: full-size image URL, width and height, thumbnail, title, source page and website.
+- [Career Site Jobs Scraper](https://apify.com/daedal_quintuplet/career-site-jobs-scraper): Open jobs straight from company career sites on Lever, Ashby, SmartRecruiters, Workday and Workable: title, company, location, remote flag, salary, department, posted date, full description and apply link.
+- [Flashscore Scraper](https://apify.com/daedal_quintuplet/flashscore-scraper): Results and fixtures from any Flashscore league, cup, tennis tournament or team page: scores, half-time, sets, quarters, rounds, dates, team IDs and logos.
+- [Craigslist Scraper](https://apify.com/daedal_quintuplet/craigslist-scraper): Craigslist listings from any site and category: for sale, cars, housing, jobs, gigs and services.
+- [Wappalyzer Alternative: Tech Stack Detector](https://apify.com/daedal_quintuplet/wappalyzer-tech-stack-detector): The technologies any website uses: CMS, ecommerce, analytics, JavaScript frameworks, CDN, hosting and email provider, from 7,700+ open-source fingerprints with evidence, versions and confidence.
+- [Amazon Bestsellers Scraper](https://apify.com/daedal_quintuplet/amazon-bestsellers-scraper): Amazon Best Sellers and Hot New Releases: the full top 100 per list with rank, ASIN, name, price, currency, stars, ratings count, URL and image, for the US, UK, DE, FR, ES, IT, CA, AU, IN and JP stores.
+- [AutoScout24 Scraper](https://apify.com/daedal_quintuplet/autoscout24-scraper): AutoScout24 car listings from 8 European countries: price, mileage, registration, fuel, power, equipment, description, photos and dealer details.
+- [Flipkart Scraper](https://apify.com/daedal_quintuplet/flipkart-scraper): Flipkart search, category and product pages: title, brand, price, MRP, discount, rating, star breakdown, key specs, stock, images and URL.
+- [Gumroad Scraper](https://apify.com/daedal_quintuplet/gumroad-scraper): Gumroad products from Discover searches, categories, tags, creator storefronts and product pages: name, price, USD price, rating, seller, type and link, with optional description, sales count and variants.
+- [Built In Jobs Scraper](https://apify.com/daedal_quintuplet/builtin-jobs-scraper): Tech jobs from builtin.
+- [TradingView Screener Scraper](https://apify.com/daedal_quintuplet/tradingview-screener-scraper): TradingView screener data for stocks in 45 markets, crypto, forex and futures: price, change, volume, market cap, P/E, RSI, MACD, moving averages, technical rating and performance.
+- [Immoweb Scraper](https://apify.com/daedal_quintuplet/immoweb-scraper): Belgian real estate from Immoweb: houses, apartments, land and offices for sale or rent, with price, address, coordinates, bedrooms, living area, EPC, photos and agency, plus optional full details.
+- [Luma Events Scraper](https://apify.com/daedal_quintuplet/luma-events-scraper): Events from Luma (lu.
+- [Google Flights Scraper](https://apify.com/daedal_quintuplet/google-flights-scraper): Google Flights search results: give a route and date, get every itinerary with price, airline, flight numbers, stops, layovers, times, aircraft, legroom, CO2 and Google's price level.
+- [Jobs.ch Scraper](https://apify.com/daedal_quintuplet/jobs-ch-scraper): Swiss jobs from jobs.
+- [Dice Jobs Scraper](https://apify.com/daedal_quintuplet/dice-jobs-scraper): Tech jobs from Dice.
+- [Eventbrite Scraper](https://apify.com/daedal_quintuplet/eventbrite-scraper): Eventbrite events by city, keyword, category, date and price: ticket price range, organizer, venue address and coordinates, full description and sales status.
+- [YouTube Channel Scraper](https://apify.com/daedal_quintuplet/youtube-channel-scraper): YouTube channels: subscribers, total views, joined date and links, plus every video, Short and live stream with views, duration and age.
+- [Google Ads Transparency Scraper](https://apify.com/daedal_quintuplet/google-ads-scraper): Ads from the Google Ads Transparency Center by domain, brand or advertiser ID: Search, YouTube, Shopping, Maps and Play ads with format, first and last shown, days served, preview, countries with dates, EU impressions and text-ad copy.
+- [AliExpress Search Scraper](https://apify.com/daedal_quintuplet/aliexpress-search-scraper): AliExpress search results and category pages: price, original price, discount, units sold, rating, store, Choice badge, images and category.
+- [Google Maps Scraper](https://apify.com/daedal_quintuplet/google-maps-scraper): Google Maps places by search term and location: name, category, address, phone, website, rating, review count, opening hours, coordinates and place IDs.

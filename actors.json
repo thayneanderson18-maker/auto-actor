@@ -4681,5 +4681,183 @@
       "One map view holds about 120–170 places; for more, give `locationQuery` so the area can be split.",
       "Place pages are not supported as start URLs; use search links or terms."
     ]
+  },
+  {
+    "name": "telegram-channel-scraper",
+    "title": "Telegram Channel Scraper",
+    "var": "message",
+    "pitch": "Messages from public Telegram channels without login: text, date, views, reactions, photos, videos, link previews, polls, links and hashtags, plus channel title and subscribers. Many channels per run, date range and keyword filters, and an only-new mode for scheduled runs.",
+    "price": "$0.0005 per message ($0.50 per 1,000); the first 25 messages of every run are free",
+    "input": [
+      [
+        "channels",
+        "array of strings",
+        "Public channels: a username, an @handle or a t.me link. A link to one post returns that message.",
+        "[\"telegram\", \"https://t.me/bbcnews\"]"
+      ],
+      [
+        "maxMessagesPerChannel",
+        "integer",
+        "Most messages per channel, newest first.",
+        "100"
+      ],
+      [
+        "oldestMessageDate",
+        "string",
+        "Stop at messages older than this: a date or a period such as `7 days`.",
+        "\"2026-01-01\""
+      ],
+      [
+        "newestMessageDate",
+        "string",
+        "Skip messages newer than this date.",
+        "\"2026-06-30\""
+      ],
+      [
+        "lastNDays",
+        "integer",
+        "Only messages from the last N days.",
+        "7"
+      ],
+      [
+        "keywords",
+        "array of strings",
+        "Keep only messages containing one of these words (others are not charged).",
+        "[\"update\", \"feature\"]"
+      ],
+      [
+        "excludeKeywords",
+        "array of strings",
+        "Drop messages containing any of these words.",
+        "[\"giveaway\"]"
+      ],
+      [
+        "includeChannelInfo",
+        "boolean",
+        "Read the exact subscriber count once per channel (free).",
+        "true"
+      ],
+      [
+        "onlyNew",
+        "boolean",
+        "Return only messages newer than the last run under the same `stateKey`. Ideal for schedules.",
+        "true"
+      ],
+      [
+        "stateKey",
+        "string",
+        "Name of the memory `onlyNew` uses; one per schedule.",
+        "\"crypto-news\""
+      ]
+    ],
+    "run_input": {
+      "channels": [
+        "telegram"
+      ],
+      "maxMessagesPerChannel": 20
+    },
+    "output": [
+      [
+        "channel_username",
+        "\"telegram\"",
+        "Channel username"
+      ],
+      [
+        "channel_title",
+        "\"Telegram News\"",
+        "Channel title"
+      ],
+      [
+        "channel_subscribers",
+        "8987791",
+        "Subscribers"
+      ],
+      [
+        "channel_verified",
+        "true",
+        "Verified channel"
+      ],
+      [
+        "message_id",
+        "460",
+        "Message id"
+      ],
+      [
+        "message_url",
+        "\"https://t.me/telegram/460\"",
+        "Link to the message"
+      ],
+      [
+        "message_text",
+        "\"For all the info from today's update…\"",
+        "Message text"
+      ],
+      [
+        "posted_at",
+        "\"2026-08-26T19:12:34.000Z\"",
+        "When it was posted"
+      ],
+      [
+        "view_count",
+        "3060000",
+        "Views"
+      ],
+      [
+        "reaction_count",
+        "0",
+        "Total reactions"
+      ],
+      [
+        "reactions",
+        "[]",
+        "Reactions by emoji"
+      ],
+      [
+        "has_media",
+        "false",
+        "Has a photo, video or file"
+      ],
+      [
+        "media_type",
+        "\"link_preview\"",
+        "Type of the attached media"
+      ],
+      [
+        "media_url",
+        "\"https://telegram.org/blog/…\"",
+        "Media or link-preview URL"
+      ],
+      [
+        "is_forwarded",
+        "false",
+        "Forwarded from another channel"
+      ],
+      [
+        "extracted_links",
+        "[\"https://telegram.org/blog/…\", …]",
+        "Links in the message"
+      ],
+      [
+        "hashtags",
+        "[]",
+        "Hashtags"
+      ],
+      [
+        "scraped_at",
+        "\"2026-12-07T23:15:25.896Z\"",
+        "When it was scraped"
+      ]
+    ],
+    "print_py": "print(message[\"posted_at\"][:10], \"|\", message.get(\"view_count\"), \"views |\", (message.get(\"message_text\") or \"\").replace(\"\\n\", \" \")[:70])",
+    "print_js": "console.log(message.posted_at.slice(0, 10), '|', message.view_count, 'views |', (message.message_text || '').replace(/\\n/g, ' ').slice(0, 70));",
+    "uses": [
+      "Monitoring news or crypto channels for new posts with `onlyNew: true` and `keywords`.",
+      "Comparing channels' reach: subscribers, views and reactions per post.",
+      "Archiving a channel's posts and links for research."
+    ],
+    "notes": [
+      "Public channels only; private invite links and groups are not supported.",
+      "View counts are Telegram's rounded figures for older posts (e.g. 3.06M)."
+    ]
   }
 ]

@@ -30,6 +30,7 @@ Working examples for every public actor we run on the [Apify Store](https://apif
 | [Google Ads Transparency Scraper](google-ads-scraper/) | Ads from the Google Ads Transparency Center by domain, brand or advertiser ID: Search, YouTube, Shopping, Maps and Play ads with format, first and last shown, days served, preview, countries with dates, EU impressions and text-ad copy. | $0.00075 per ad | [Store](https://apify.com/daedal_quintuplet/google-ads-scraper) |
 | [AliExpress Search Scraper](aliexpress-search-scraper/) | AliExpress search results and category pages: price, original price, discount, units sold, rating, store, Choice badge, images and category. | $0.001 per product | [Store](https://apify.com/daedal_quintuplet/aliexpress-search-scraper) |
 | [Google Maps Scraper](google-maps-scraper/) | Google Maps places by search term and location: name, category, address, phone, website, rating, review count, opening hours, coordinates and place IDs. | $0.0011 per place | [Store](https://apify.com/daedal_quintuplet/google-maps-scraper) |
+| [Telegram Channel Scraper](telegram-channel-scraper/) | Messages from public Telegram channels without login: text, date, views, reactions, photos, videos, link previews, polls, links and hashtags, plus channel title and subscribers. | $0.0005 per message | [Store](https://apify.com/daedal_quintuplet/telegram-channel-scraper) |
 
 All actors are pay-per-event: you pay per result, nothing per month, and Apify's free plan includes $5 of usage a month.
 
