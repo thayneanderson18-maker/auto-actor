@@ -31,6 +31,7 @@ Working examples for every public actor we run on the [Apify Store](https://apif
 | [AliExpress Search Scraper](aliexpress-search-scraper/) | AliExpress search results and category pages: price, original price, discount, units sold, rating, store, Choice badge, images and category. | $0.001 per product | [Store](https://apify.com/daedal_quintuplet/aliexpress-search-scraper) |
 | [Google Maps Scraper](google-maps-scraper/) | Google Maps places by search term and location: name, category, address, phone, website, rating, review count, opening hours, coordinates and place IDs. | $0.0011 per place | [Store](https://apify.com/daedal_quintuplet/google-maps-scraper) |
 | [Telegram Channel Scraper](telegram-channel-scraper/) | Messages from public Telegram channels without login: text, date, views, reactions, photos, videos, link previews, polls, links and hashtags, plus channel title and subscribers. | $0.0005 per message | [Store](https://apify.com/daedal_quintuplet/telegram-channel-scraper) |
+| [Bing Search Scraper](bing-search-scraper/) | Bing search results for many keywords or Bing URLs: position, title, URL, displayed URL, site name, snippet, date and highlighted keywords, plus the total result count. | $0.00099 per result | [Store](https://apify.com/daedal_quintuplet/bing-search-scraper) |
 
 All actors are pay-per-event: you pay per result, nothing per month, and Apify's free plan includes $5 of usage a month.
 

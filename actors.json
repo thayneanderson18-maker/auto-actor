@@ -4859,5 +4859,127 @@
       "Public channels only; private invite links and groups are not supported.",
       "View counts are Telegram's rounded figures for older posts (e.g. 3.06M)."
     ]
+  },
+  {
+    "name": "bing-search-scraper",
+    "title": "Bing Search Scraper",
+    "var": "result",
+    "pitch": "Bing search results for many keywords or Bing URLs: position, title, URL, displayed URL, site name, snippet, date and highlighted keywords, plus the total result count. Any market and language, and an only-new mode for scheduled runs.",
+    "price": "$0.00099 per result ($0.99 per 1,000); the first 25 results of every run are free",
+    "input": [
+      [
+        "queries",
+        "string",
+        "One keyword or Bing search URL per line.",
+        "\"apify\\nweb scraping tools\""
+      ],
+      [
+        "maxResultsPerQuery",
+        "integer",
+        "Organic results per query from position 1 (Bing's first page holds about 10, the most returned).",
+        "10"
+      ],
+      [
+        "marketCode",
+        "string",
+        "Bing market as language-country, e.g. `en-US`, `de-DE`.",
+        "\"en-US\""
+      ],
+      [
+        "languageCode",
+        "string",
+        "Interface and snippet language, e.g. `en`.",
+        "\"en\""
+      ],
+      [
+        "onlyNew",
+        "boolean",
+        "Return only result URLs not returned before for the same query, market and language under the same `stateKey`.",
+        "true"
+      ],
+      [
+        "stateKey",
+        "string",
+        "Name of the memory `onlyNew` uses; one per schedule.",
+        "\"brand-watch\""
+      ]
+    ],
+    "run_input": {
+      "queries": "apify\nweb scraping tools",
+      "maxResultsPerQuery": 10
+    },
+    "output": [
+      [
+        "searchQuery",
+        "{\"term\": \"apify\", \"page\": 1, …}",
+        "The query, market and language"
+      ],
+      [
+        "type",
+        "\"organic\"",
+        "Result type"
+      ],
+      [
+        "position",
+        "1",
+        "Position on the page"
+      ],
+      [
+        "title",
+        "\"Apify: Marketplace of ready-to-run tools for AI\"",
+        "Result title"
+      ],
+      [
+        "url",
+        "\"https://apify.com/\"",
+        "Result URL"
+      ],
+      [
+        "displayedUrl",
+        "\"https://apify.com\"",
+        "URL as Bing displays it"
+      ],
+      [
+        "siteName",
+        "\"apify.com\"",
+        "Site name"
+      ],
+      [
+        "description",
+        "\"Apify is the largest marketplace of trusted tools for AI…\"",
+        "Snippet"
+      ],
+      [
+        "date",
+        "null",
+        "Date shown with the result, when any"
+      ],
+      [
+        "emphasizedKeywords",
+        "[\"Apify\"]",
+        "Words Bing highlighted"
+      ],
+      [
+        "resultsTotal",
+        "163000",
+        "Total results Bing reports"
+      ],
+      [
+        "scrapedAt",
+        "\"2026-12-09T20:45:31.245Z\"",
+        "When it was scraped"
+      ]
+    ],
+    "print_py": "print(result[\"searchQuery\"][\"term\"], \"|\", result[\"position\"], \"|\", result[\"title\"][:60], \"|\", result[\"url\"])",
+    "print_js": "console.log(result.searchQuery.term, '|', result.position, '|', result.title.slice(0, 60), '|', result.url);",
+    "uses": [
+      "Rank tracking for your keywords on Bing, by market.",
+      "Brand monitoring: new pages mentioning a name, with `onlyNew: true`.",
+      "SEO research on who ranks for a set of queries."
+    ],
+    "notes": [
+      "Only Bing's first results page is read, about 10 organic results per query.",
+      "Results depend on `marketCode`; set it to the country you care about."
+    ]
   }
 ]
