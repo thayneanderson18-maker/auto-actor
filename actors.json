@@ -4981,5 +4981,522 @@
       "Only Bing's first results page is read, about 10 organic results per query.",
       "Results depend on `marketCode`; set it to the country you care about."
     ]
+  },
+  {
+    "name": "yahoo-finance-scraper",
+    "title": "Yahoo Finance Scraper",
+    "var": "quote",
+    "pitch": "Yahoo Finance data for any ticker without an API key: price, change, market cap, P/E, dividends, margins, cash, debt, analyst targets, earnings date, sector and profile, plus optional OHLCV history with dividends and splits. Stocks, ETFs, indices, FX and crypto.",
+    "price": "$0.00075 per ticker ($0.75 per 1,000); the first 25 tickers of every run are free",
+    "input": [
+      [
+        "tickers",
+        "array of strings",
+        "Yahoo Finance symbols: stocks, ETFs, indices (`^GSPC`), currencies (`EURUSD=X`), crypto (`BTC-USD`), futures.",
+        "[\"AAPL\", \"MSFT\", \"SPY\", \"BTC-USD\"]"
+      ],
+      [
+        "searchQueries",
+        "array of strings",
+        "Company, fund or coin names when you don't know the symbol.",
+        "[\"Nvidia\", \"Toyota\"]"
+      ],
+      [
+        "maxSearchResults",
+        "integer",
+        "Search matches to scrape per name (1–20).",
+        "1"
+      ],
+      [
+        "includeFundamentals",
+        "boolean",
+        "Valuation, dividends, margins, cash and debt, analyst targets, earnings date, sector and profile.",
+        "true"
+      ],
+      [
+        "includeHistory",
+        "boolean",
+        "Add OHLCV price history with dividends and splits.",
+        "false"
+      ],
+      [
+        "historyRange / historyInterval",
+        "string",
+        "History period (`1mo`, `1y`, `max`, …) and bar size (`1d`, `1wk`, …).",
+        "\"1y\" / \"1d\""
+      ],
+      [
+        "startDate / endDate",
+        "string",
+        "Custom history range, `YYYY-MM-DD`.",
+        "\"2025-01-01\" / \"2025-06-30\""
+      ],
+      [
+        "onlyNew",
+        "boolean",
+        "Skip tickers whose quote hasn't changed since the last run under the same `stateKey`.",
+        "false"
+      ],
+      [
+        "stateKey",
+        "string",
+        "Name of the memory `onlyNew` uses; one per watchlist.",
+        "\"daily-watchlist\""
+      ]
+    ],
+    "run_input": {
+      "tickers": [
+        "AAPL",
+        "MSFT",
+        "SPY",
+        "BTC-USD"
+      ]
+    },
+    "output": [
+      [
+        "symbol",
+        "\"AAPL\"",
+        "Ticker"
+      ],
+      [
+        "longName",
+        "\"Apple Inc.\"",
+        "Name"
+      ],
+      [
+        "quoteType",
+        "\"EQUITY\"",
+        "EQUITY, ETF, INDEX, CURRENCY, CRYPTOCURRENCY, FUTURE"
+      ],
+      [
+        "currency",
+        "\"USD\"",
+        "Price currency"
+      ],
+      [
+        "regularMarketPrice",
+        "352.27",
+        "Last price"
+      ],
+      [
+        "regularMarketChangePercent",
+        "-0.0050",
+        "Change today, as a fraction"
+      ],
+      [
+        "regularMarketVolume",
+        "30576722",
+        "Volume"
+      ],
+      [
+        "marketCap",
+        "5119251841024",
+        "Market capitalisation"
+      ],
+      [
+        "fiftyTwoWeekHigh / fiftyTwoWeekLow",
+        "360.83 / 243.42",
+        "52-week range"
+      ],
+      [
+        "trailingPE / forwardPE",
+        "38.92 / 33.32",
+        "P/E ratios"
+      ],
+      [
+        "dividendYield",
+        "0.0031",
+        "Dividend yield, as a fraction"
+      ],
+      [
+        "profitMargins",
+        "0.276",
+        "Profit margin"
+      ],
+      [
+        "totalCash / totalDebt",
+        "56722001920 / 94478999552",
+        "Cash and debt"
+      ],
+      [
+        "targetMeanPrice",
+        "348.62",
+        "Analysts' mean price target"
+      ],
+      [
+        "recommendationKey",
+        "\"buy\"",
+        "Analyst consensus"
+      ],
+      [
+        "earningsDate",
+        "\"2027-01-28T21:00:00.000Z\"",
+        "Next earnings date"
+      ],
+      [
+        "sector / industry",
+        "\"Technology\" / \"Consumer Electronics\"",
+        "Sector and industry"
+      ],
+      [
+        "history",
+        "[{\"date\": …, \"open\": …, \"close\": …, \"volume\": …}, …]",
+        "Price bars (with `includeHistory`)"
+      ],
+      [
+        "url",
+        "\"https://finance.yahoo.com/quote/AAPL/\"",
+        "Yahoo Finance page"
+      ],
+      [
+        "scrapedAt",
+        "\"2026-12-10T04:25:41.343Z\"",
+        "When it was scraped"
+      ]
+    ],
+    "print_py": "print(quote[\"symbol\"], \"|\", quote.get(\"regularMarketPrice\"), quote.get(\"currency\"), \"|\", round((quote.get(\"regularMarketChangePercent\") or 0) * 100, 2), \"% |\", quote.get(\"marketCap\"))",
+    "print_js": "console.log(quote.symbol, '|', quote.regularMarketPrice, quote.currency, '|', ((quote.regularMarketChangePercent ?? 0) * 100).toFixed(2), '% |', quote.marketCap);",
+    "uses": [
+      "A daily watchlist snapshot into a spreadsheet: price, valuation and analyst targets.",
+      "Price history for backtests and charts with `includeHistory`.",
+      "Screening fundamentals across a list of tickers."
+    ],
+    "notes": [
+      "Data is Yahoo Finance's and can be delayed; it is not for trading decisions on its own.",
+      "Percent fields such as `regularMarketChangePercent` and `dividendYield` are fractions (0.0031 = 0.31%)."
+    ]
+  },
+  {
+    "name": "google-autocomplete-scraper",
+    "title": "Google Autocomplete Scraper",
+    "var": "row",
+    "pitch": "Google autocomplete (Google Suggest) keyword suggestions for any keyword, language and country, with Google's relevance score. A-to-z, 0-to-9 and question-prefix expansions, and depth 1 to 3 for long-tail keyword research.",
+    "price": "$0.00035 per suggestion ($0.35 per 1,000); the first 25 suggestions of every run are free",
+    "input": [
+      [
+        "keywords",
+        "array of strings",
+        "Seed keywords, typed into Google's search box as given.",
+        "[\"running shoes\", \"content marketing\"]"
+      ],
+      [
+        "languages",
+        "array of strings",
+        "Google interface languages (`hl`).",
+        "[\"en\"]"
+      ],
+      [
+        "countries",
+        "array of strings",
+        "Countries for local suggestions (`gl`).",
+        "[\"us\", \"gb\"]"
+      ],
+      [
+        "maxDepth",
+        "integer",
+        "1 = suggestions for each seed; 2 and 3 also expand the suggestions (about 15x more rows per level).",
+        "1"
+      ],
+      [
+        "appendAlphabet",
+        "boolean",
+        "Also query `<keyword> a` to `<keyword> z`.",
+        "false"
+      ],
+      [
+        "questionPrefixes",
+        "boolean",
+        "Also query how, what, why, when, where, who, which, can, is, are, does and will.",
+        "true"
+      ],
+      [
+        "numbers",
+        "boolean",
+        "Also query `<keyword> 0` to `<keyword> 9`.",
+        "false"
+      ],
+      [
+        "maxSuggestionsPerKeyword",
+        "integer",
+        "Suggestions kept per Google answer (up to 15).",
+        "15"
+      ],
+      [
+        "deduplicateSuggestions",
+        "boolean",
+        "Keep each suggestion once per language and country.",
+        "true"
+      ],
+      [
+        "maxResults",
+        "integer",
+        "Most rows to save in this run.",
+        "500"
+      ],
+      [
+        "onlyNew",
+        "boolean",
+        "Skip suggestions saved by an earlier run under the same `stateKey`.",
+        "true"
+      ],
+      [
+        "stateKey",
+        "string",
+        "Name of the memory `onlyNew` uses.",
+        "\"running-shoes-us\""
+      ]
+    ],
+    "run_input": {
+      "keywords": [
+        "running shoes"
+      ],
+      "maxResults": 20
+    },
+    "output": [
+      [
+        "keyword",
+        "\"pilates\"",
+        "Seed keyword"
+      ],
+      [
+        "query",
+        "\"pilates\"",
+        "The exact query sent to Google"
+      ],
+      [
+        "suggestion",
+        "\"pilates near me\"",
+        "Suggestion"
+      ],
+      [
+        "position",
+        "0",
+        "Position in Google's list"
+      ],
+      [
+        "relevance",
+        "950",
+        "Google's relevance score"
+      ],
+      [
+        "suggestionType",
+        "\"QUERY\"",
+        "Suggestion type"
+      ],
+      [
+        "depth",
+        "0",
+        "Expansion depth"
+      ],
+      [
+        "parentKeyword",
+        "null",
+        "The suggestion this one was expanded from"
+      ],
+      [
+        "expansion",
+        "\"direct\"",
+        "direct, alphabet, question or number"
+      ],
+      [
+        "language / country",
+        "\"en\" / \"us\"",
+        "Language and country"
+      ],
+      [
+        "scrapedAt",
+        "\"2026-12-10T05:11:33.867Z\"",
+        "When it was scraped"
+      ]
+    ],
+    "print_py": "print(row[\"position\"], \"|\", row[\"suggestion\"], \"|\", row.get(\"relevance\"))",
+    "print_js": "console.log(row.position, '|', row.suggestion, '|', row.relevance);",
+    "uses": [
+      "Keyword research for SEO and content: long-tail and question keywords around a topic.",
+      "Comparing what people search in different countries and languages.",
+      "Tracking new suggestions for a brand or topic with `onlyNew: true`."
+    ],
+    "notes": [
+      "Each expansion option multiplies the number of queries and rows; use `maxResults` to cap cost.",
+      "Relevance is Google's own score and is not a search-volume figure."
+    ]
+  },
+  {
+    "name": "xing-jobs-scraper",
+    "title": "XING Jobs Scraper",
+    "var": "job",
+    "pitch": "XING jobs by keyword, location or search URL: title, company, salary range, employment type, career level, remote, full description, apply URL and dates. Job data for Germany, Austria and Switzerland without login.",
+    "price": "$0.0006 per job ($0.60 per 1,000); the first 25 jobs of every run are free",
+    "input": [
+      [
+        "keywords",
+        "array of strings",
+        "Job titles, skills or terms, one search each.",
+        "[\"Data Analyst\", \"Software Engineer\"]"
+      ],
+      [
+        "location",
+        "string",
+        "City, region or country, as typed on XING.",
+        "\"Berlin\""
+      ],
+      [
+        "radiusKm",
+        "integer",
+        "Search radius around the location in km.",
+        "20"
+      ],
+      [
+        "startUrls",
+        "array of strings",
+        "XING jobs search pages with filters, or single job URLs.",
+        "[\"https://www.xing.com/jobs/t-data-analyst?location=Berlin\"]"
+      ],
+      [
+        "maxResults",
+        "integer",
+        "Most jobs to save in this run.",
+        "100"
+      ],
+      [
+        "postedWithin",
+        "string",
+        "Keep only jobs posted within a window, e.g. `LAST_WEEK`.",
+        "\"LAST_WEEK\""
+      ],
+      [
+        "includeDetails",
+        "boolean",
+        "Open each job for the full description, company size and industry, career level and discipline.",
+        "true"
+      ],
+      [
+        "onlyNew",
+        "boolean",
+        "Skip jobs saved by an earlier run under the same `stateKey`. Ideal for schedules.",
+        "true"
+      ],
+      [
+        "stateKey",
+        "string",
+        "Name of the memory `onlyNew` uses.",
+        "\"berlin-data-analyst\""
+      ]
+    ],
+    "run_input": {
+      "keywords": [
+        "Data Analyst"
+      ],
+      "location": "Berlin",
+      "maxResults": 20
+    },
+    "output": [
+      [
+        "job_id",
+        "\"158997464.d5d7f9\"",
+        "XING job id"
+      ],
+      [
+        "title",
+        "\"Projektmanager:in / PMO (m/w/d)\"",
+        "Job title"
+      ],
+      [
+        "company",
+        "\"TKgesundheit GmbH\"",
+        "Employer"
+      ],
+      [
+        "location",
+        "\"Hamburg\"",
+        "Location"
+      ],
+      [
+        "location_country_code",
+        "\"DE\"",
+        "Country"
+      ],
+      [
+        "remote",
+        "\"PARTLY_REMOTE\"",
+        "Remote option"
+      ],
+      [
+        "job_type",
+        "\"Full-time\"",
+        "Employment type"
+      ],
+      [
+        "career_level",
+        "\"Professional/Experienced\"",
+        "Career level"
+      ],
+      [
+        "discipline",
+        "\"Project management\"",
+        "Discipline"
+      ],
+      [
+        "salary",
+        "\"EUR 44000 - EUR 55000\"",
+        "Salary as shown"
+      ],
+      [
+        "salary_raw_minimum / salary_raw_maximum",
+        "44000 / 55000",
+        "Salary range as numbers"
+      ],
+      [
+        "date_posted",
+        "\"2026-12-04T09:23:45Z\"",
+        "Posting date (last refresh)"
+      ],
+      [
+        "active_until",
+        "\"2027-01-03T09:37:55Z\"",
+        "When the ad ends"
+      ],
+      [
+        "company_size",
+        "\"501-1,000 employees\"",
+        "Employer size"
+      ],
+      [
+        "company_industry",
+        "\"Health and social\"",
+        "Employer industry"
+      ],
+      [
+        "apply_url",
+        "\"https://www.tkgesundheit.de/bewerber-web/…\"",
+        "Where to apply"
+      ],
+      [
+        "description_text",
+        "\"Als Tochterunternehmen der Techniker Krankenkasse…\"",
+        "Full description (with `includeDetails`)"
+      ],
+      [
+        "url",
+        "\"https://www.xing.com/jobs/hamburg-projektmanager-pmo-158997464\"",
+        "Job page"
+      ],
+      [
+        "scraped_at",
+        "\"2026-12-10T04:51:58.294Z\"",
+        "When it was scraped"
+      ]
+    ],
+    "print_py": "print(job[\"title\"][:50], \"|\", job[\"company\"], \"|\", job.get(\"location\"), \"|\", job.get(\"salary\") or \"no salary listed\")",
+    "print_js": "console.log(job.title.slice(0, 50), '|', job.company, '|', job.location, '|', job.salary || 'no salary listed');",
+    "uses": [
+      "A daily feed of new jobs in Germany, Austria or Switzerland with `onlyNew: true`.",
+      "Salary research from the ranges XING shows.",
+      "Lists of hiring employers with their size and industry."
+    ],
+    "notes": [
+      "Job texts come in the language the employer wrote them in, mostly German.",
+      "`date_posted` is XING's last refresh of the ad; `activated_at` is when it first went live."
+    ]
   }
 ]
