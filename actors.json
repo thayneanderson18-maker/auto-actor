@@ -5498,5 +5498,391 @@
       "Job texts come in the language the employer wrote them in, mostly German.",
       "`date_posted` is XING's last refresh of the ad; `activated_at` is when it first went live."
     ]
+  },
+  {
+    "name": "internshala-internships-scraper",
+    "title": "Internshala Internships Scraper",
+    "var": "listing",
+    "pitch": "Internshala internships and fresher jobs by keyword, category, city or URL: stipend or salary as numbers, duration, skills, perks, openings, applicants, apply-by date, description and company data, with an only-new mode for scheduled runs.",
+    "price": "$0.00035 per listing ($0.35 per 1,000); the first 25 listings of every run are free",
+    "input": [
+      [
+        "listingType",
+        "string",
+        "`internship` or `job` (fresher jobs).",
+        "\"internship\""
+      ],
+      [
+        "keywords",
+        "array of strings",
+        "Search words, one search each.",
+        "[\"python\", \"digital marketing\"]"
+      ],
+      [
+        "categories",
+        "array of strings",
+        "Internshala category names as in its URLs, e.g. `web-development`, `data-science`.",
+        "[\"data-science\"]"
+      ],
+      [
+        "cities",
+        "array of strings",
+        "Cities in India, searched together.",
+        "[\"bangalore\", \"pune\"]"
+      ],
+      [
+        "workFromHome",
+        "boolean",
+        "Only remote listings.",
+        "true"
+      ],
+      [
+        "startUrls",
+        "array of strings",
+        "Internshala search pages or single listings.",
+        "[\"https://internshala.com/internships/web-development-internship-in-mumbai/\"]"
+      ],
+      [
+        "maxResults",
+        "integer",
+        "Most listings in this run.",
+        "100"
+      ],
+      [
+        "includeDetails",
+        "boolean",
+        "Open each listing for the description, who can apply, perks, openings, applicants, apply-by date and company data.",
+        "true"
+      ],
+      [
+        "postedWithinDays",
+        "integer",
+        "Only listings posted in the last N days; 0 for all.",
+        "7"
+      ],
+      [
+        "minStipend",
+        "integer",
+        "Minimum stipend per month (internships) or salary per year (jobs), in rupees.",
+        "10000"
+      ],
+      [
+        "onlyNew",
+        "boolean",
+        "Return only listings not returned before under the same `stateKey`. Ideal for schedules.",
+        "true"
+      ],
+      [
+        "stateKey",
+        "string",
+        "Name of the memory `onlyNew` uses; one per saved search.",
+        "\"python-internships-bangalore\""
+      ]
+    ],
+    "run_input": {
+      "listingType": "internship",
+      "keywords": [
+        "python"
+      ],
+      "maxResults": 20
+    },
+    "output": [
+      [
+        "jobId",
+        "\"3346380\"",
+        "Internshala listing id"
+      ],
+      [
+        "listingType",
+        "\"job\"",
+        "internship or job"
+      ],
+      [
+        "title",
+        "\"Wine Specialist\"",
+        "Title"
+      ],
+      [
+        "company",
+        "\"Spencers Retail Limited\"",
+        "Employer"
+      ],
+      [
+        "companyWebsite",
+        "\"https://www.spencersretail.com/\"",
+        "Employer website"
+      ],
+      [
+        "location",
+        "\"Kolkata\"",
+        "Location"
+      ],
+      [
+        "isWorkFromHome",
+        "false",
+        "Remote listing"
+      ],
+      [
+        "category",
+        "\"Retail\"",
+        "Category"
+      ],
+      [
+        "skills",
+        "[\"Client Relationship Management (CRM)\", …]",
+        "Skills required"
+      ],
+      [
+        "salaryText",
+        "\"₹ 8,00,000 - 13,00,000 /year\"",
+        "Stipend or salary as shown"
+      ],
+      [
+        "salaryMin / salaryMax",
+        "800000 / 1300000",
+        "Stipend or salary as numbers"
+      ],
+      [
+        "salaryPeriod",
+        "\"YEAR\"",
+        "MONTH for internship stipends, YEAR for job salaries"
+      ],
+      [
+        "durationMonths",
+        "null",
+        "Internship length in months"
+      ],
+      [
+        "numberOfOpenings",
+        "2",
+        "Openings"
+      ],
+      [
+        "applicants",
+        "44",
+        "Applicants so far"
+      ],
+      [
+        "applyBy",
+        "\"2 Jan' 27\"",
+        "Apply-by date as shown"
+      ],
+      [
+        "postedAt",
+        "\"2026-12-03\"",
+        "When it was posted"
+      ],
+      [
+        "description",
+        "\"Key responsibilities: …\"",
+        "Full description (with `includeDetails`)"
+      ],
+      [
+        "url",
+        "\"https://internshala.com/job/detail/…\"",
+        "Listing page"
+      ],
+      [
+        "scrapedAt",
+        "\"2026-12-10T23:33:54.399Z\"",
+        "When it was scraped"
+      ]
+    ],
+    "print_py": "print(listing[\"title\"][:50], \"|\", listing[\"company\"], \"|\", listing.get(\"location\"), \"|\", listing.get(\"salaryText\") or \"unpaid or not shown\")",
+    "print_js": "console.log(listing.title.slice(0, 50), '|', listing.company, '|', listing.location, '|', listing.salaryText || 'unpaid or not shown');",
+    "uses": [
+      "A daily feed of new internships for a skill and city with `onlyNew: true`.",
+      "Stipend research by category and city.",
+      "Lists of companies hiring interns and freshers in India."
+    ],
+    "notes": [
+      "Internshala lists internships and fresher jobs in India; `cities` takes Indian city names.",
+      "Stipends are per month and job salaries per year; check `salaryPeriod`."
+    ]
+  },
+  {
+    "name": "foundit-jobs-scraper",
+    "title": "Foundit Jobs Scraper",
+    "var": "job",
+    "pitch": "Jobs from Foundit (formerly Monster India) by keyword, city or search URL: title, company, location, experience range, salary when published, skills, industry, function, applicants, posted date and full description.",
+    "price": "$0.000875 per job ($0.875 per 1,000); the first 25 jobs of every run are free",
+    "input": [
+      [
+        "searchKeywords",
+        "array of strings",
+        "Job titles, skills or company names, one search each.",
+        "[\"data analyst\", \"python developer\"]"
+      ],
+      [
+        "location",
+        "string",
+        "City or region; several separated by commas.",
+        "\"Bangalore\""
+      ],
+      [
+        "startUrls",
+        "array of strings",
+        "Foundit search result pages; their query and filters are kept.",
+        "[\"https://www.foundit.in/srp/results?query=java&locations=Hyderabad\"]"
+      ],
+      [
+        "experienceMinYears / experienceMaxYears",
+        "integer",
+        "Experience range in years; 0 = freshers.",
+        "0 / 2"
+      ],
+      [
+        "salaryMinLakhs / salaryMaxLakhs",
+        "integer",
+        "Annual CTC range in lakhs of rupees (keeps only jobs that publish a salary).",
+        "5 / 15"
+      ],
+      [
+        "employmentType",
+        "string",
+        "`Full Time` or `Part Time`.",
+        "\"Full Time\""
+      ],
+      [
+        "postedWithinDays",
+        "string",
+        "`1`, `3`, `7`, `15` or `30`.",
+        "\"7\""
+      ],
+      [
+        "workFromHome",
+        "boolean",
+        "Only remote jobs.",
+        "true"
+      ],
+      [
+        "maxJobs",
+        "integer",
+        "Most jobs in this run.",
+        "100"
+      ],
+      [
+        "onlyNew",
+        "boolean",
+        "Return only jobs not returned before under the same `stateKey`. Ideal for schedules.",
+        "true"
+      ],
+      [
+        "stateKey",
+        "string",
+        "Name of the memory `onlyNew` uses; one per saved search.",
+        "\"accountant-mumbai\""
+      ]
+    ],
+    "run_input": {
+      "searchKeywords": [
+        "data analyst"
+      ],
+      "location": "Bangalore",
+      "maxJobs": 20
+    },
+    "output": [
+      [
+        "job_id",
+        "\"70220868\"",
+        "Foundit job id"
+      ],
+      [
+        "title",
+        "\"Data Analyst\"",
+        "Job title"
+      ],
+      [
+        "company",
+        "\"Cyient\"",
+        "Employer"
+      ],
+      [
+        "location",
+        "\"Bengaluru / Bangalore\"",
+        "Location"
+      ],
+      [
+        "is_remote",
+        "false",
+        "Remote job"
+      ],
+      [
+        "experience_min_years / experience_max_years",
+        "2 / 4",
+        "Experience range"
+      ],
+      [
+        "salary_min_lakhs / salary_max_lakhs",
+        "null / null",
+        "Salary range in lakhs, when published"
+      ],
+      [
+        "employment_type",
+        "\"Full time\"",
+        "Employment type"
+      ],
+      [
+        "industries",
+        "[\"Other\"]",
+        "Industries"
+      ],
+      [
+        "functions",
+        "[\"Manufacturing\"]",
+        "Job functions"
+      ],
+      [
+        "skills",
+        "[\"Process Automation\", …]",
+        "Skills"
+      ],
+      [
+        "description",
+        "\"Qualification: …\"",
+        "Full description"
+      ],
+      [
+        "posted_at",
+        "\"2026-12-10T17:29:57.000Z\"",
+        "When it was posted"
+      ],
+      [
+        "closes_at",
+        "\"2027-01-23T18:30:00.000Z\"",
+        "When the ad closes"
+      ],
+      [
+        "total_applicants",
+        "14",
+        "Applicants so far"
+      ],
+      [
+        "apply_url",
+        "\"https://www.foundit.in/job/…\"",
+        "Job page on Foundit"
+      ],
+      [
+        "external_apply_url",
+        "\"https://www.linkedin.com/jobs/view/…\"",
+        "External apply link, when the employer uses one"
+      ],
+      [
+        "scraped_at",
+        "\"2026-12-10T23:45:35.220Z\"",
+        "When it was scraped"
+      ]
+    ],
+    "print_py": "print(job[\"title\"][:50], \"|\", job[\"company\"], \"|\", job.get(\"location\"), \"|\", job.get(\"experience_min_years\"), \"-\", job.get(\"experience_max_years\"), \"yrs\")",
+    "print_js": "console.log(job.title.slice(0, 50), '|', job.company, '|', job.location, '|', job.experience_min_years, '-', job.experience_max_years, 'yrs');",
+    "uses": [
+      "A daily feed of new jobs in an Indian city with `onlyNew: true`.",
+      "Experience and salary research by role and city.",
+      "Lists of hiring employers with their industries and functions."
+    ],
+    "notes": [
+      "Many employers keep the salary confidential; `salary_min_lakhs` is empty for those.",
+      "Salaries are annual CTC in lakhs of rupees (1 lakh = 100,000)."
+    ]
   }
 ]
