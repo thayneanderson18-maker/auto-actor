@@ -5884,5 +5884,145 @@
       "Many employers keep the salary confidential; `salary_min_lakhs` is empty for those.",
       "Salaries are annual CTC in lakhs of rupees (1 lakh = 100,000)."
     ]
+  },
+  {
+    "name": "redfin-homes-scraper",
+    "title": "Redfin Homes Scraper",
+    "var": "home",
+    "pitch": "Redfin homes for sale and rentals from any Redfin search URL: price, beds, baths, square feet, lot size, year built, address, coordinates, MLS status, days on market and rent ranges. Large searches are split by price to get past Redfin's 350-home limit, and an only-new mode suits scheduled runs.",
+    "price": "$0.000745 per home ($0.745 per 1,000); the first 25 homes of every run are free",
+    "input": [
+      [
+        "searchUrls",
+        "array of {url}",
+        "Redfin search pages copied from your browser, for sale or rentals, with any filters.",
+        "[{\"url\": \"https://www.redfin.com/city/16163/WA/Seattle\"}]"
+      ],
+      [
+        "maxItems",
+        "integer",
+        "Stop after this many homes in total.",
+        "500"
+      ],
+      [
+        "splitByPrice",
+        "boolean",
+        "Split searches that hit Redfin's 350-home limit into price ranges so large cities come back complete.",
+        "true"
+      ],
+      [
+        "onlyNew",
+        "boolean",
+        "Return only homes not returned before under the same `stateKey`. Ideal for schedules.",
+        "true"
+      ],
+      [
+        "stateKey",
+        "string",
+        "Name of the memory `onlyNew` uses; one per schedule.",
+        "\"seattle-daily\""
+      ]
+    ],
+    "run_input": {
+      "searchUrls": [
+        {
+          "url": "https://www.redfin.com/city/16163/WA/Seattle"
+        }
+      ],
+      "maxItems": 20
+    },
+    "output": [
+      [
+        "fullAddress",
+        "\"10602 9th Ave NW, Seattle, WA 98177\"",
+        "Full address"
+      ],
+      [
+        "priceUsd",
+        "1200000",
+        "Price (or rent) in US dollars"
+      ],
+      [
+        "beds",
+        "3",
+        "Bedrooms"
+      ],
+      [
+        "baths",
+        "1.75",
+        "Bathrooms"
+      ],
+      [
+        "squareFeet",
+        "3040",
+        "Living area in sq ft"
+      ],
+      [
+        "lotSizeSqFt",
+        "6716",
+        "Lot size in sq ft"
+      ],
+      [
+        "yearBuiltValue",
+        "1953",
+        "Year built"
+      ],
+      [
+        "mlsStatus",
+        "\"Coming Soon\"",
+        "Listing status"
+      ],
+      [
+        "daysOnMarket",
+        "null",
+        "Days on market, when shown"
+      ],
+      [
+        "latitude / longitude",
+        "47.706 / -122.368",
+        "Coordinates"
+      ],
+      [
+        "city / state / zip",
+        "\"Seattle\" / \"WA\" / \"98177\"",
+        "Address parts"
+      ],
+      [
+        "searchType",
+        "\"forSale\"",
+        "forSale, sold or rentals"
+      ],
+      [
+        "listingRemarks",
+        "\"Timeless mid-century charm…\"",
+        "Listing description"
+      ],
+      [
+        "lastSoldDateIso",
+        "\"1994-09-30\"",
+        "Last sale date, when known"
+      ],
+      [
+        "url",
+        "\"https://www.redfin.com/WA/Seattle/…/home/95538\"",
+        "Redfin page"
+      ],
+      [
+        "scrapedAt",
+        "\"2026-12-14T20:43:03.687Z\"",
+        "When it was scraped"
+      ]
+    ],
+    "print_py": "print(home.get(\"fullAddress\"), \"|\", home.get(\"priceUsd\"), \"|\", home.get(\"beds\"), \"bd\", home.get(\"baths\"), \"ba |\", home.get(\"squareFeet\"), \"sq ft\")",
+    "print_js": "console.log(home.fullAddress, '|', home.priceUsd, '|', home.beds, 'bd', home.baths, 'ba |', home.squareFeet, 'sq ft');",
+    "uses": [
+      "A daily alert of new listings in a city or neighbourhood with `onlyNew: true`.",
+      "Price-per-square-foot research across a city, using `splitByPrice` for complete results.",
+      "Rental market snapshots from Redfin rental searches."
+    ],
+    "notes": [
+      "Set your filters on redfin.com and paste the search URL; the actor keeps them.",
+      "Redfin returns at most 350 homes per search; leave `splitByPrice` on for large areas."
+    ]
   }
 ]
