@@ -3,7 +3,7 @@
 Usage: python3 tools/generate.py   (run from anywhere; paths are relative to the repo root)
 Edit actors.json, never the generated files.
 """
-import json, os, sys
+import json, os, re, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 USER = "daedal_quintuplet"
@@ -11,6 +11,14 @@ USER = "daedal_quintuplet"
 ACTORS = json.load(open(os.path.join(ROOT, "actors.json"), encoding="utf-8"))
 
 STORE = lambda a: f"https://apify.com/{USER}/{a['name']}"
+
+
+def py_literal(value):
+    """json.dumps with Python's True/False/None for indented JSON values."""
+    text = json.dumps(value, indent=4)
+    return re.sub(r'(: |^\s+)(true|false|null)(,?)$',
+                  lambda m: m.group(1) + {"true": "True", "false": "False", "null": "None"}[m.group(2)] + m.group(3),
+                  text, flags=re.M)
 
 
 def indent_block(text, spaces=4):
@@ -91,7 +99,7 @@ from apify_client import ApifyClient
 client = ApifyClient(os.environ["APIFY_TOKEN"])
 
 run = client.actor("{USER}/{a['name']}").call(
-    run_input={indent_block(json.dumps(a['run_input'], indent=4))}
+    run_input={indent_block(py_literal(a['run_input']))}
 )
 
 for {a.get("var") or ("row" if "trends" in a["name"] else "job")} in client.dataset(run.default_dataset_id).iterate_items():

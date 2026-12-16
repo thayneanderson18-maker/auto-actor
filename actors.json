@@ -6024,5 +6024,779 @@
       "Set your filters on redfin.com and paste the search URL; the actor keeps them.",
       "Redfin returns at most 350 homes per search; leave `splitByPrice` on for large areas."
     ]
+  },
+  {
+    "name": "substack-posts-scraper",
+    "title": "Substack Posts Scraper",
+    "var": "post",
+    "pitch": "Posts from any Substack newsletter (or custom domain), or a keyword search across all of Substack: title, date, full text of free posts as HTML and plain text, likes, comments, restacks, word count, tags and newsletter details, with an only-new mode for scheduled runs.",
+    "price": "$0.0005 per post ($0.50 per 1,000); the first 25 posts of every run are free",
+    "input": [
+      [
+        "urls",
+        "array of strings",
+        "Newsletter home pages (`https://example.substack.com` or a custom domain) or single post links.",
+        "[\"https://www.astralcodexten.com\"]"
+      ],
+      [
+        "keywords",
+        "array of strings",
+        "Topics to search across all of Substack; each returns matching public posts.",
+        "[\"artificial intelligence\"]"
+      ],
+      [
+        "maxPostsPerNewsletter",
+        "integer",
+        "Most posts to read from each newsletter, newest first. 0 means the whole archive.",
+        "100"
+      ],
+      [
+        "maxSearchResultsPerKeyword",
+        "integer",
+        "Most posts to return for each keyword.",
+        "20"
+      ],
+      [
+        "maxItems",
+        "integer",
+        "Stop after this many posts in total.",
+        "1000"
+      ],
+      [
+        "includeContent",
+        "boolean",
+        "Add the full post as `bodyHtml` and `bodyText` (free posts; paywalled posts give the preview only).",
+        "true"
+      ],
+      [
+        "includePublicationInfo",
+        "boolean",
+        "Add the newsletter's description, language, logo and paid-subscription status.",
+        "true"
+      ],
+      [
+        "contentType",
+        "string",
+        "Return only this kind of post; `all` returns everything.",
+        "\"all\""
+      ],
+      [
+        "startDate / endDate",
+        "string",
+        "Only posts published in this window, as YYYY-MM-DD.",
+        "\"2026-01-01\""
+      ],
+      [
+        "onlyFree",
+        "boolean",
+        "Skip paywalled posts.",
+        "false"
+      ],
+      [
+        "onlyNew",
+        "boolean",
+        "For schedules: return only posts no earlier run with the same `stateKey` returned.",
+        "false"
+      ],
+      [
+        "stateKey",
+        "string",
+        "Name of the memory `onlyNew` uses, one per schedule.",
+        "\"ai-newsletters\""
+      ]
+    ],
+    "run_input": {
+      "urls": [
+        "https://www.astralcodexten.com"
+      ],
+      "maxItems": 10,
+      "includeContent": false
+    },
+    "output": [
+      [
+        "postId",
+        "228943646",
+        "Substack post id"
+      ],
+      [
+        "title",
+        "\"Questionable Metaphors\"",
+        "Post title"
+      ],
+      [
+        "subtitle",
+        "\"...\"",
+        "Subtitle"
+      ],
+      [
+        "url",
+        "\"https://www.astralcodexten.com/p/questionable-metaphors\"",
+        "Link to the post"
+      ],
+      [
+        "publishedAt",
+        "\"2026-12-11T23:16:06.469Z\"",
+        "When it was published"
+      ],
+      [
+        "postType",
+        "\"newsletter\"",
+        "Kind of post"
+      ],
+      [
+        "audience",
+        "\"everyone\"",
+        "Who can read it"
+      ],
+      [
+        "isPaid",
+        "false",
+        "Whether it is subscriber-only"
+      ],
+      [
+        "wordcount",
+        "1154",
+        "Word count"
+      ],
+      [
+        "tags",
+        "[]",
+        "Post tags"
+      ],
+      [
+        "reactionCount",
+        "192",
+        "Likes"
+      ],
+      [
+        "commentCount",
+        "299",
+        "Comments"
+      ],
+      [
+        "restacks",
+        "10",
+        "Restacks"
+      ],
+      [
+        "bodyText",
+        "\"I’m trying the Inkhaven challenge…\"",
+        "Full plain text (with `includeContent`)"
+      ],
+      [
+        "bodyHtml",
+        "\"<p><em>I’m trying…\"",
+        "Full HTML (with `includeContent`)"
+      ],
+      [
+        "publicationName",
+        "\"Astral Codex Ten\"",
+        "Newsletter name"
+      ],
+      [
+        "publicationUrl",
+        "\"https://www.astralcodexten.com\"",
+        "Newsletter address"
+      ],
+      [
+        "publicationPaymentsEnabled",
+        "true",
+        "Whether the newsletter has paid subscriptions"
+      ],
+      [
+        "scrapedAt",
+        "\"2026-12-13T20:43:29.520Z\"",
+        "When it was scraped"
+      ]
+    ],
+    "print_py": "print(post[\"publishedAt\"][:10], \"|\", post[\"title\"], \"|\", post.get(\"reactionCount\"), \"likes |\", post[\"url\"])",
+    "print_js": "console.log(post.publishedAt.slice(0, 10), '|', post.title, '|', post.reactionCount, 'likes |', post.url);",
+    "uses": [
+      "Archive a newsletter's full back catalogue as plain text for search or analysis.",
+      "Track which posts on a topic get the most likes and comments.",
+      "A weekly digest of new posts from a list of newsletters with `onlyNew: true`."
+    ],
+    "notes": [
+      "Paywalled posts return metadata and the preview text only.",
+      "Subscriber counts are the rounded figure Substack shows, and are often missing."
+    ]
+  },
+  {
+    "name": "espn-scores-scraper",
+    "title": "ESPN Scores Scraper",
+    "var": "game",
+    "pitch": "ESPN scores, schedules and results for NBA, NFL, MLB, NHL, college sports, MLS, the Premier League and other football leagues: teams, scores by period, records, venue, TV channels and betting odds, with optional box-score stats and game leaders and a next-game mode for any team.",
+    "price": "$0.00085 per game ($0.85 per 1,000); the first 25 games of every run are free",
+    "input": [
+      [
+        "leagues",
+        "array of strings",
+        "League codes: `nba`, `wnba`, `ncaam`, `ncaaw`, `nfl`, `ncaaf`, `mlb`, `nhl`, `mls`, `epl`, `laliga`, `bundesliga`, `seriea`, `ligue1`, `ucl`, `uel`, `nwsl`, `ligamx`.",
+        "[\"nba\", \"nfl\"]"
+      ],
+      [
+        "dateMode",
+        "string",
+        "Which games: `today`, `yesterday`, a week mode, `single` (uses `date`), `range` (uses `startDate`/`endDate`) or `nextGames` (the next game of each team in `teams`).",
+        "\"today\""
+      ],
+      [
+        "date",
+        "string",
+        "For `single`: the day, as YYYYMMDD or YYYY-MM-DD.",
+        "\"20261205\""
+      ],
+      [
+        "startDate / endDate",
+        "string",
+        "For `range`: first and last day (at most 366 days).",
+        "\"20261201\""
+      ],
+      [
+        "teams",
+        "array of strings",
+        "Only games of these teams: ESPN abbreviation, a name or part of one, or `league:team`.",
+        "[\"Lakers\", \"BOS\"]"
+      ],
+      [
+        "gameStatus",
+        "array of strings",
+        "Only games in these states: `pre`, `in`, `post`.",
+        "[\"post\"]"
+      ],
+      [
+        "liveOnly",
+        "boolean",
+        "Only games in progress right now.",
+        "false"
+      ],
+      [
+        "includeGameDetails",
+        "boolean",
+        "Add box-score team stats, game leaders and every sportsbook's lines.",
+        "false"
+      ],
+      [
+        "timezone",
+        "string",
+        "IANA time zone that decides what “today” means.",
+        "\"America/New_York\""
+      ],
+      [
+        "maxItems",
+        "integer",
+        "Stop after this many games.",
+        "1000"
+      ],
+      [
+        "onlyNew",
+        "boolean",
+        "For schedules: return a game only when its status or score changed since the last run with the same `stateKey`.",
+        "false"
+      ],
+      [
+        "stateKey",
+        "string",
+        "Name of the memory `onlyNew` uses.",
+        "\"nba-live\""
+      ]
+    ],
+    "run_input": {
+      "leagues": [
+        "nba"
+      ],
+      "dateMode": "yesterday",
+      "maxItems": 20
+    },
+    "output": [
+      [
+        "gameId",
+        "\"401909903\"",
+        "ESPN game id"
+      ],
+      [
+        "league",
+        "\"nba\"",
+        "League code"
+      ],
+      [
+        "leagueName",
+        "\"NBA\"",
+        "League name"
+      ],
+      [
+        "date",
+        "\"2026-11-01T20:30:00Z\"",
+        "Start time (UTC)"
+      ],
+      [
+        "dateLocal",
+        "\"2026-11-01T15:30:00-05:00\"",
+        "Start time in `timezone`"
+      ],
+      [
+        "name",
+        "\"Boston Celtics at Orlando Magic\"",
+        "Game name"
+      ],
+      [
+        "shortName",
+        "\"BOS @ ORL\"",
+        "Short name"
+      ],
+      [
+        "status",
+        "{\"state\": \"post\", \"description\": \"Final\", \"period\": 4, \"completed\": true, …}",
+        "Game state, clock and period"
+      ],
+      [
+        "homeTeam",
+        "{\"name\": \"Orlando Magic\", \"abbreviation\": \"ORL\", \"score\": 97, \"winner\": false, \"record\": \"2-4\", \"linescores\": [23, 27, 24, 23], …}",
+        "Home team, score, record and score by period"
+      ],
+      [
+        "awayTeam",
+        "{\"name\": \"Boston Celtics\", \"abbreviation\": \"BOS\", …}",
+        "Away team, same fields"
+      ],
+      [
+        "venue",
+        "{\"name\": \"Kia Center\", \"city\": \"Orlando\", \"state\": \"FL\"}",
+        "Venue"
+      ],
+      [
+        "broadcasts",
+        "[\"NBA League Pass\"]",
+        "TV and streaming"
+      ],
+      [
+        "odds",
+        "{\"provider\": \"DraftKings\", \"details\": \"SA -5.5\", \"overUnder\": 223.5, …}",
+        "Betting line, when ESPN lists one"
+      ],
+      [
+        "details",
+        "{\"teamStats\": {…}, \"leaders\": …}",
+        "Box score and leaders (with `includeGameDetails`)"
+      ],
+      [
+        "url",
+        "\"https://www.espn.com/nba/game/_/gameId/401909903/celtics-magic\"",
+        "ESPN game page"
+      ],
+      [
+        "scrapedAt",
+        "\"2026-12-15T20:42:17.643Z\"",
+        "When it was scraped"
+      ]
+    ],
+    "print_py": "print(game[\"shortName\"], \"|\", game[\"awayTeam\"].get(\"score\"), \"-\", game[\"homeTeam\"].get(\"score\"), \"|\", game[\"status\"][\"description\"])",
+    "print_js": "console.log(game.shortName, '|', game.awayTeam.score, '-', game.homeTeam.score, '|', game.status.description);",
+    "uses": [
+      "A results feed for a website, bot or spreadsheet, run each morning with `dateMode: \"yesterday\"`.",
+      "Live score alerts on a schedule with `liveOnly` and `onlyNew`.",
+      "Season schedules and odds for modelling or fantasy tools."
+    ],
+    "notes": [
+      "Input errors come back as a row with `type: \"error\"`; filter on `type == \"game\"`.",
+      "Scores are missing for games that have not started."
+    ]
+  },
+  {
+    "name": "hellowork-jobs-scraper",
+    "title": "HelloWork Jobs Scraper",
+    "var": "job",
+    "pitch": "Job listings from HelloWork, a large French job board: title, company, salary range parsed into numbers in EUR, contract type (CDI, CDD, alternance, stage), remote mode, location down to postal code, skills, education, experience, sector and full description, with an only-new mode for scheduled runs.",
+    "price": "$0.0005 per job ($0.50 per 1,000); the first 25 jobs of every run are free",
+    "input": [
+      [
+        "searchQueries",
+        "array of strings",
+        "Job titles or keywords, one search each. French titles work best.",
+        "[\"développeur\", \"comptable\"]"
+      ],
+      [
+        "location",
+        "string",
+        "City, département or region in France, applied to every search. Empty searches all of France.",
+        "\"Paris\""
+      ],
+      [
+        "startUrls",
+        "array of strings",
+        "HelloWork search links (with all their filters) or job links.",
+        "[\"https://www.hellowork.com/fr-fr/emploi/recherche.html?k=comptable\"]"
+      ],
+      [
+        "maxResults",
+        "integer",
+        "Most jobs per search or link (1 to 5000).",
+        "100"
+      ],
+      [
+        "contractType",
+        "array of strings",
+        "Only these contracts: `CDI`, `CDD`, `ALTERNANCE`, `STAGE`, `INTERIM` and others.",
+        "[\"CDI\"]"
+      ],
+      [
+        "telework",
+        "array of strings",
+        "Only these remote modes: `FULL`, `PARTIAL`, `OCCASIONAL`, `NONE`.",
+        "[\"FULL\"]"
+      ],
+      [
+        "datePosted",
+        "string",
+        "Only jobs posted within `24h`, `3d`, `1w` or `1m`.",
+        "\"1w\""
+      ],
+      [
+        "minSalary",
+        "integer",
+        "Minimum yearly salary in euros, as HelloWork filters it.",
+        "45000"
+      ],
+      [
+        "includeJobDetails",
+        "boolean",
+        "Open each job for the full description, skills, sector, education, experience and exact date.",
+        "true"
+      ],
+      [
+        "onlyNew",
+        "boolean",
+        "For schedules: return only jobs earlier runs with the same `stateKey` have not returned.",
+        "true"
+      ],
+      [
+        "stateKey",
+        "string",
+        "Name of the memory `onlyNew` uses.",
+        "\"paris-dev-daily\""
+      ]
+    ],
+    "run_input": {
+      "searchQueries": [
+        "développeur"
+      ],
+      "location": "Paris",
+      "maxResults": 20
+    },
+    "output": [
+      [
+        "jobId",
+        "\"85090972\"",
+        "HelloWork job id"
+      ],
+      [
+        "title",
+        "\"Technicienne - Technicien H/F\"",
+        "Job title"
+      ],
+      [
+        "company",
+        "\"ENGIE\"",
+        "Employer"
+      ],
+      [
+        "location",
+        "\"Ambérieu-en-Bugey - 01\"",
+        "Location as shown"
+      ],
+      [
+        "city",
+        "\"Ambérieu-en-Bugey\"",
+        "City"
+      ],
+      [
+        "postalCode",
+        "\"01500\"",
+        "Postal code"
+      ],
+      [
+        "region",
+        "\"Auvergne-Rhône-Alpes\"",
+        "Region"
+      ],
+      [
+        "salary",
+        "\"32 000 - 38 000 € / an\"",
+        "Salary as shown"
+      ],
+      [
+        "salaryMin",
+        "32000",
+        "Lowest salary, as a number"
+      ],
+      [
+        "salaryMax",
+        "38000",
+        "Highest salary, as a number"
+      ],
+      [
+        "salaryPeriod",
+        "\"YEAR\"",
+        "Salary period"
+      ],
+      [
+        "contractType",
+        "\"CDI\"",
+        "Contract type"
+      ],
+      [
+        "telework",
+        "null",
+        "Remote mode, when given"
+      ],
+      [
+        "datePosted",
+        "\"2026-12-04\"",
+        "Posting date"
+      ],
+      [
+        "skills",
+        "[\"GMAO\", \"Climatisation\", …]",
+        "Skills (with `includeJobDetails`)"
+      ],
+      [
+        "educationLevel",
+        "\"Bac +2\"",
+        "Education required"
+      ],
+      [
+        "experience",
+        "\"5 ans min.\"",
+        "Experience required"
+      ],
+      [
+        "sector",
+        "\"Secteur Energie,Environnement\"",
+        "Sector"
+      ],
+      [
+        "descriptionText",
+        "\"Détail du poste…\"",
+        "Full description (with `includeJobDetails`)"
+      ],
+      [
+        "jobUrl",
+        "\"https://www.hellowork.com/fr-fr/emplois/85090972.html\"",
+        "Link to the job"
+      ],
+      [
+        "scrapedAt",
+        "\"2026-12-13T23:07:30.136Z\"",
+        "When it was scraped"
+      ]
+    ],
+    "print_py": "print(job[\"title\"], \"|\", job.get(\"company\"), \"|\", job.get(\"city\"), \"|\", job.get(\"contractType\"), \"|\", job.get(\"salary\") or \"salary not shown\")",
+    "print_js": "console.log(job.title, '|', job.company, '|', job.city, '|', job.contractType, '|', job.salary || 'salary not shown');",
+    "uses": [
+      "A daily feed of new French jobs for a role and city with `onlyNew: true`.",
+      "Salary benchmarks by role and region from the parsed `salaryMin` / `salaryMax`.",
+      "Sourcing lists of employers hiring for a skill in France."
+    ],
+    "notes": [
+      "Many jobs show no salary; `salaryMin` and `salaryMax` are null then.",
+      "HelloWork shows 30 jobs per results page."
+    ]
+  },
+  {
+    "name": "shopify-products-scraper",
+    "title": "Shopify Products Scraper",
+    "var": "product",
+    "pitch": "Products from any Shopify store, collection or product link: title, price range, compare-at price, currency, stock, SKU, barcode, every variant, images, tags, vendor and dates, as one row per product or one per variant, with keyword filtering and an only-new mode that can also catch price and stock changes.",
+    "price": "$0.0005 per product ($0.50 per 1,000); the first 25 rows of every run are free",
+    "input": [
+      [
+        "domains",
+        "array of strings",
+        "Store domains (whole catalogue), collection links or product links.",
+        "[\"https://deathwishcoffee.com\"]"
+      ],
+      [
+        "maxProducts",
+        "integer",
+        "Most products per address. 0 means the whole public catalogue.",
+        "500"
+      ],
+      [
+        "storeKeywords",
+        "array of strings",
+        "Keep only products whose title, vendor, type, tags, handle or description contain one of these.",
+        "[\"dark roast\"]"
+      ],
+      [
+        "outputMode",
+        "string",
+        "`product`: one row per product with variants nested. `variant`: one flat row per variant.",
+        "\"variant\""
+      ],
+      [
+        "includeDescriptionHtml",
+        "boolean",
+        "Also return the description as the store's HTML (plain text is always returned).",
+        "true"
+      ],
+      [
+        "onlyNew",
+        "boolean",
+        "For schedules: return only products not returned before for the same stores (remembered 180 days).",
+        "true"
+      ],
+      [
+        "includeUpdated",
+        "boolean",
+        "With `onlyNew`, also return products the store changed since the last run (price, stock, title…).",
+        "true"
+      ],
+      [
+        "stateKey",
+        "string",
+        "Name of the memory `onlyNew` uses.",
+        "\"competitors-eu\""
+      ],
+      [
+        "proxyConfiguration",
+        "object",
+        "Not needed for most stores; turn on an Apify proxy only if a store rate-limits you.",
+        "{\"useApifyProxy\": false}"
+      ]
+    ],
+    "run_input": {
+      "domains": [
+        "https://deathwishcoffee.com"
+      ],
+      "maxProducts": 20
+    },
+    "output": [
+      [
+        "productId",
+        "8287119376512",
+        "Shopify product id"
+      ],
+      [
+        "title",
+        "\"Marine Serre Moon Printed Jersey Long Sleeve…\"",
+        "Product title"
+      ],
+      [
+        "url",
+        "\"https://kith.com/products/mswts006a-bk97\"",
+        "Product page"
+      ],
+      [
+        "store",
+        "\"kith.com\"",
+        "Store domain"
+      ],
+      [
+        "storeName",
+        "\"Kith\"",
+        "Store name"
+      ],
+      [
+        "vendor",
+        "\"Marine Serre\"",
+        "Brand or vendor"
+      ],
+      [
+        "productType",
+        "\"Long Sleeve Tees\"",
+        "Product type"
+      ],
+      [
+        "tags",
+        "[\"Apparel\", …]",
+        "Tags"
+      ],
+      [
+        "price",
+        "320",
+        "Price"
+      ],
+      [
+        "priceMin",
+        "320",
+        "Lowest variant price"
+      ],
+      [
+        "priceMax",
+        "320",
+        "Highest variant price"
+      ],
+      [
+        "compareAtPrice",
+        "null",
+        "Original price, when on sale"
+      ],
+      [
+        "currency",
+        "\"USD\"",
+        "Currency"
+      ],
+      [
+        "onSale",
+        "false",
+        "Whether it is discounted"
+      ],
+      [
+        "available",
+        "true",
+        "Whether any variant is in stock"
+      ],
+      [
+        "sku",
+        "\"10886341\"",
+        "SKU"
+      ],
+      [
+        "variantCount",
+        "9",
+        "Number of variants"
+      ],
+      [
+        "variants",
+        "[{\"variantId\": 45147726872704, \"title\": \"XXS\", \"sku\": …}, …]",
+        "Every variant with its own price and stock"
+      ],
+      [
+        "featuredImage",
+        "\"https://cdn.shopify.com/s/files/…\"",
+        "Main image"
+      ],
+      [
+        "description",
+        "\"Polyamide blend…\"",
+        "Plain-text description"
+      ],
+      [
+        "createdAt",
+        "\"2026-12-14T12:55:07-05:00\"",
+        "When it was created"
+      ],
+      [
+        "updatedAt",
+        "\"2026-12-15T15:48:04-05:00\"",
+        "When the store last changed it"
+      ],
+      [
+        "scrapedAt",
+        "\"2026-12-15T20:48:29.612Z\"",
+        "When it was scraped"
+      ]
+    ],
+    "print_py": "print(product[\"title\"], \"|\", product.get(\"vendor\"), \"|\", product.get(\"price\"), product.get(\"currency\"), \"|\", \"in stock\" if product.get(\"available\") else \"sold out\")",
+    "print_js": "console.log(product.title, '|', product.vendor, '|', product.price, product.currency, '|', product.available ? 'in stock' : 'sold out');",
+    "uses": [
+      "Competitor price and stock tracking with `onlyNew` and `includeUpdated` on a schedule.",
+      "A full catalogue export (with variants, SKUs and barcodes) for a feed or spreadsheet.",
+      "Spotting new arrivals and discounts across a list of stores."
+    ],
+    "notes": [
+      "Only the public product feed is read; stores that hide it or block automated traffic return nothing.",
+      "In `variant` mode `maxProducts` still counts products, so a run can return more rows than that."
+    ]
   }
 ]
