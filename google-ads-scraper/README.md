@@ -1,6 +1,6 @@
 # Google Ads Transparency Scraper
 
-Ads from the Google Ads Transparency Center by domain, brand or advertiser ID: Search, YouTube, Shopping, Maps and Play ads with format, first and last shown, days served, preview, countries with dates, EU impressions and text-ad copy. No login.
+Ads from the Google Ads Transparency Center by domain, brand or advertiser ID: Search, YouTube, Shopping, Maps and Play ads with format, first and last shown, days served, preview, countries with dates, EU impressions and text-ad copy where Google keeps it as text. No login.
 
 - Store page: https://apify.com/daedal_quintuplet/google-ads-scraper
 - Price: $0.00075 per ad ($0.75 per 1,000); the first 25 ads of every run are free. Pay per result, nothing per month. Apify's free plan includes $5 of usage a month, enough to try it.
@@ -21,7 +21,7 @@ Ads from the Google Ads Transparency Center by domain, brand or advertiser ID: S
 | `resultsLimit` | integer | Most ads per domain, advertiser, URL or name. | `100` |
 | `maxAdvertisersPerQuery` | integer | For each brand name, how many advertiser accounts to collect (1–20). | `5` |
 | `skipDetails` | boolean | Read only the ad list: no per-country stats, impressions or variations. | `false` |
-| `includeAdText` | boolean | Add headline, display URL and description for text ads (slower). | `true` |
+| `includeAdText` | boolean | Add headline, display URL and description for text ads that Google keeps as an HTML preview (slower). Many text ads are stored only as an image and get no `adText`. | `true` |
 | `onlyNew` | boolean | Skip ads returned before under the same `stateKey`. Ideal for schedules. | `true` |
 | `stateKey` | string | Name of the memory `onlyNew` uses; one per schedule. | `"nike-weekly"` |
 
@@ -45,7 +45,7 @@ One row per result, saved to the run's dataset. Download as JSON, CSV or Excel f
 | `totalImpressions` | `{"lowerBound": 2000000, "upperBound": 2250000}` | Impression range, where Google publishes it (EU) |
 | `totalSurfaceServingStats` | `[{"surfaceName": "YouTube", "impressions": …}, …]` | Impressions per Google platform |
 | `regionStats` | `[{"regionName": "Ireland", "firstShown": …}, …]` | Countries with first and last dates |
-| `adText` | `{"headline": …, "description": …}` | Text-ad copy (with `includeAdText`) |
+| `adText` | `{"headline": …, "description": …}` | Text-ad copy (with `includeAdText`, only where Google keeps it as text) |
 | `region` | `"GB"` | Region searched |
 | `scrapedAt` | `"2026-12-04T23:07:49.014Z"` | When it was scraped |
 
@@ -72,6 +72,7 @@ curl -X POST "https://api.apify.com/v2/acts/daedal_quintuplet~google-ads-scraper
 
 - Impression figures are the ranges Google publishes, mainly for ads shown in the EU.
 - Brand-name searches can match unrelated advertiser accounts; use domains or advertiser IDs when you need exact matches.
+- Google stores many text ads only as an archived image: those come without `adText`, and `previewUrl` points to the image. On 2026-12-21, 1 of 20 text ads of hubspot.com (US) had `adText`.
 
 ## Our other actors
 

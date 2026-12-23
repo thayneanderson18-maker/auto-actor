@@ -4095,7 +4095,7 @@
     "name": "google-ads-scraper",
     "title": "Google Ads Transparency Scraper",
     "var": "ad",
-    "pitch": "Ads from the Google Ads Transparency Center by domain, brand or advertiser ID: Search, YouTube, Shopping, Maps and Play ads with format, first and last shown, days served, preview, countries with dates, EU impressions and text-ad copy. No login.",
+    "pitch": "Ads from the Google Ads Transparency Center by domain, brand or advertiser ID: Search, YouTube, Shopping, Maps and Play ads with format, first and last shown, days served, preview, countries with dates, EU impressions and text-ad copy where Google keeps it as text. No login.",
     "price": "$0.00075 per ad ($0.75 per 1,000); the first 25 ads of every run are free",
     "input": [
       [
@@ -4167,7 +4167,7 @@
       [
         "includeAdText",
         "boolean",
-        "Add headline, display URL and description for text ads (slower).",
+        "Add headline, display URL and description for text ads that Google keeps as an HTML preview (slower). Many text ads are stored only as an image and get no `adText`.",
         "true"
       ],
       [
@@ -4264,7 +4264,7 @@
       [
         "adText",
         "{\"headline\": …, \"description\": …}",
-        "Text-ad copy (with `includeAdText`)"
+        "Text-ad copy (with `includeAdText`, only where Google keeps it as text)"
       ],
       [
         "region",
@@ -4286,7 +4286,8 @@
     ],
     "notes": [
       "Impression figures are the ranges Google publishes, mainly for ads shown in the EU.",
-      "Brand-name searches can match unrelated advertiser accounts; use domains or advertiser IDs when you need exact matches."
+      "Brand-name searches can match unrelated advertiser accounts; use domains or advertiser IDs when you need exact matches.",
+      "Google stores many text ads only as an archived image: those come without `adText`, and `previewUrl` points to the image. On 2026-12-21, 1 of 20 text ads of hubspot.com (US) had `adText`."
     ]
   },
   {
