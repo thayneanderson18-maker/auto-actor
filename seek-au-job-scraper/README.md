@@ -1,6 +1,6 @@
 # Seek AU Job Scraper
 
-Job listings from SEEK Australia (seek.com.au), straight from SEEK's own JSON search API. No browser, no proxy, so a run takes seconds.
+**Not working at the moment:** SEEK has blocked automated access since 2026-12-16. Job listings from SEEK Australia (seek.com.au), straight from SEEK's own JSON search API. No browser, no proxy, so a run takes seconds.
 
 - Store page: https://apify.com/daedal_quintuplet/seek-au-job-scraper
 - Price: $0.00075 per job ($0.75 per 1,000); the first 25 jobs of every run are free. Pay per result, nothing per month. Apify's free plan includes $5 of usage a month, enough to try it.
@@ -54,12 +54,13 @@ curl -X POST "https://api.apify.com/v2/acts/daedal_quintuplet~seek-au-job-scrape
 
 ## Notes
 
+- Since 2026-12-16 SEEK has blocked automated access, and every run has returned no jobs; the only charge for such a run is the $0.00001 start fee. The examples below are kept for when it works again.
 - Only the fields SEEK returns in search results are included; the full ad text is not.
 - Set `maxItems` to what you need: you pay per job returned.
 
 ## Our other actors
 
-- [Seek NZ Job Scraper](https://apify.com/daedal_quintuplet/seek-nz-job-scraper): Job listings from SEEK New Zealand (seek.
+- [Seek NZ Job Scraper](https://apify.com/daedal_quintuplet/seek-nz-job-scraper): **Not working at the moment:** SEEK has blocked automated access since 2026-12-16.
 - [Google Trends Scraper](https://apify.com/daedal_quintuplet/google-trends-scraper-all-widgets): Google Trends data for up to 20 keywords per run: interest over time, interest by region and related queries, as flat rows that drop straight into Sheets, a BI tool or an AI agent.
 - [Google Jobs Scraper (US & UK)](https://apify.com/daedal_quintuplet/google-jobs-scraper): Google Jobs results for US and UK searches: title, company, location, salary, job type, the full description and the real apply links behind each listing.
 - [Greenhouse Jobs Scraper](https://apify.com/daedal_quintuplet/greenhouse-jobs-scraper): Every open job from any company's Greenhouse job board: title, company, locations, departments, posted date, published salary range, full description and apply link.

@@ -4,8 +4,8 @@ Working examples for every public actor we run on the [Apify Store](https://apif
 
 | Actor | What it returns | Price | Page |
 |---|---|---|---|
-| [Seek AU Job Scraper](seek-au-job-scraper/) | Job listings from SEEK Australia (seek. | $0.00075 per job | [Store](https://apify.com/daedal_quintuplet/seek-au-job-scraper) |
-| [Seek NZ Job Scraper](seek-nz-job-scraper/) | Job listings from SEEK New Zealand (seek. | $0.00075 per job | [Store](https://apify.com/daedal_quintuplet/seek-nz-job-scraper) |
+| [Seek AU Job Scraper](seek-au-job-scraper/) | **Not working at the moment:** SEEK has blocked automated access since 2026-12-16. | $0.00075 per job | [Store](https://apify.com/daedal_quintuplet/seek-au-job-scraper) |
+| [Seek NZ Job Scraper](seek-nz-job-scraper/) | **Not working at the moment:** SEEK has blocked automated access since 2026-12-16. | $0.00075 per job | [Store](https://apify.com/daedal_quintuplet/seek-nz-job-scraper) |
 | [Google Trends Scraper](google-trends-scraper-all-widgets/) | Google Trends data for up to 20 keywords per run: interest over time, interest by region and related queries, as flat rows that drop straight into Sheets, a BI tool or an AI agent. | $0.001 per row | [Store](https://apify.com/daedal_quintuplet/google-trends-scraper-all-widgets) |
 | [Google Jobs Scraper (US & UK)](google-jobs-scraper/) | Google Jobs results for US and UK searches: title, company, location, salary, job type, the full description and the real apply links behind each listing. | $0.0025 per job | [Store](https://apify.com/daedal_quintuplet/google-jobs-scraper) |
 | [Greenhouse Jobs Scraper](greenhouse-jobs-scraper/) | Every open job from any company's Greenhouse job board: title, company, locations, departments, posted date, published salary range, full description and apply link. | $0.00075 per job | [Store](https://apify.com/daedal_quintuplet/greenhouse-jobs-scraper) |

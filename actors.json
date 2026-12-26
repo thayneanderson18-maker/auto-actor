@@ -2,7 +2,7 @@
   {
     "name": "seek-au-job-scraper",
     "title": "Seek AU Job Scraper",
-    "pitch": "Job listings from SEEK Australia (seek.com.au), straight from SEEK's own JSON search API. No browser, no proxy, so a run takes seconds.",
+    "pitch": "**Not working at the moment:** SEEK has blocked automated access since 2026-12-16. Job listings from SEEK Australia (seek.com.au), straight from SEEK's own JSON search API. No browser, no proxy, so a run takes seconds.",
     "price": "$0.00075 per job ($0.75 per 1,000); the first 25 jobs of every run are free",
     "input": [
       [
@@ -99,6 +99,7 @@
       "Lists of companies that are hiring right now (the `company` field), for sales or recruiting."
     ],
     "notes": [
+      "Since 2026-12-16 SEEK has blocked automated access, and every run has returned no jobs; the only charge for such a run is the $0.00001 start fee. The examples below are kept for when it works again.",
       "Only the fields SEEK returns in search results are included; the full ad text is not.",
       "Set `maxItems` to what you need: you pay per job returned."
     ]
@@ -106,7 +107,7 @@
   {
     "name": "seek-nz-job-scraper",
     "title": "Seek NZ Job Scraper",
-    "pitch": "Job listings from SEEK New Zealand (seek.co.nz), straight from SEEK's own JSON search API. No browser, no proxy, so a run takes seconds.",
+    "pitch": "**Not working at the moment:** SEEK has blocked automated access since 2026-12-16. Job listings from SEEK New Zealand (seek.co.nz), straight from SEEK's own JSON search API. No browser, no proxy, so a run takes seconds.",
     "price": "$0.00075 per job ($0.75 per 1,000); the first 25 jobs of every run are free",
     "input": [
       [
@@ -203,6 +204,7 @@
       "Lists of companies that are hiring right now (the `company` field), for sales or recruiting."
     ],
     "notes": [
+      "Since 2026-12-16 SEEK has blocked automated access, and every run has returned no jobs; the only charge for such a run is the $0.00001 start fee. The examples below are kept for when it works again.",
       "Only the fields SEEK returns in search results are included; the full ad text is not.",
       "Set `maxItems` to what you need: you pay per job returned."
     ]
